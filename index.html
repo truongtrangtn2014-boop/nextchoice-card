@@ -1,158 +1,9 @@
-
-Gemini
-Cuộc trò chuyện mới
-Thư viện
-Đã lên lịch
-Sinh viên
-
-Hiện thêm
-Sổ ghi chú mới
-Dự án thi khởi nghiệp
-MÔN CNCN
-MÔN CNNN 11
-Tất cả sổ ghi chú
-Cập nhật mã nguồn
-Gợi ý tên dự án thẻ tổ hợp lớp 10
-Chèn bản đồ vào ảnh
-Hướng dẫn giải bài tập
-Căn chỉnh in 2 mặt
-Đánh giá kế hoạch nghiên cứu KHKT
-Ý Tưởng Khởi Nghiệp Lớp 7
-Tư vấn kích thước hộp
-Thiết Kế Hộp Thẻ Bài
-In Thẻ Bài Canon G1010
-Chuyển PDF sang Word
-Dự án lọt vòng trong Trần Quốc Tuấn
-Hỗ trợ công văn khởi nghiệp Đoàn TN
-Gợi ý nội dung ô trống gần mã QR
-Gợi ý sửa slogan môn Tin học
-Tạo file Word bài tập điện ba pha
-Tạo video chibi quảng cáo
-Chỉnh sửa thông số ảnh giao diện
-Tách nền ảnh sân trường
-Đếm chữ phụ lục
-Cách tải Google Docs bị khóa
-Đếm số lượng từ văn bản
-Soạn tin nhắn xin ý kiến quỹ lớp 20/11
-Giáo án Công nghệ 10 chuẩn 5512
-Sửa số liệu khảo sát học sinh
-Chuẩn hóa số liệu vẽ biểu đồ
-Đảo ngược đáp án Đúng Sai
-Trò chuyện với Gemini
-Kiểm tra mã code, hiện tại tôi thấy mất nền cho các ô tiểu mục, ảnh tên "nenbando.jpg". Chỗ ghi "Cách chơi" đổi thành "Luật chơi". Chỗ "Video AI từng môn trên TikTok & Mã QR" đổi tên thành "Thư viện Video AI giới thiệu về từng môn học"
-
-Đã kiểm tra file index.html và xác định nguyên nhân mất nền nenbando.jpg cùng các vị trí chữ cần cập nhật:
-
-1. Nguyên nhân mất nền nenbando.jpg ở các ô tiểu mục (.panel-box)
-Ở khối <style> đầu trang, bạn có định nghĩa .panel-box dùng url('nenbando.jpg'), nhưng ở cuối <style> (phần /* ===== NEXTCHOICE PROFESSIONAL UI UPGRADE ===== */), .panel-box bị ghi đè bởi đoạn:
-
-CSS
-.panel-box {
-  ...
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(248, 251, 255, .98)), url('nenbando.jpg');
-}
-Lớp phủ trắng rgba(255, 255, 255, .97) đến rgba(248, 251, 255, .98) gần như đặc hoàn toàn (97–98% trắng), khiến ảnh nenbando.jpg bị che khuất.
-
-Cách sửa: Giảm độ đục của lớp phủ trắng xuống khoảng 0.78 – 0.84 (và kiểm tra đúng tên/đường dẫn tệp nenbando.jpg cùng thư mục với index.html, phân biệt hoa/thường nếu chạy trên Linux/hosting).
-
-2. Các vị trí chữ cần đổi
-"Cách chơi" → "Luật chơi":
-
-Trên thanh điều hướng (<nav class="nav-links">): đổi <a href="#huong-dan">Cách chơi</a> thành <a href="#huong-dan">Luật chơi</a>. (Lưu ý: phần nội dung trong #huong-dan hiện đang ghi "Hành trình định hướng tương lai" / "Sơ đồ hành trình chi tiết NextChoice Card", nếu cần đổi cả tiêu đề trong mục đó mình cũng chỉ rõ ở dưới).
-
-"Video AI từng môn trên TikTok & Mã QR" → "Thư viện Video AI giới thiệu về từng môn học":
-
-Trong mục #video-qr, dòng <span class="section-pill">Video AI từng môn trên TikTok &amp; Mã QR</span> đổi thành:
-<span class="section-pill">Thư viện Video AI giới thiệu về từng môn học</span>.
-
-Trên thanh điều hướng hiện đang ghi <a href="#video-qr">Thư viện Video</a> (khớp khá sát với tên mới, có thể giữ nguyên hoặc đổi thành Thư viện Video AI).
-
-Mã CSS & HTML đã chỉnh sửa cho các phần trên
-Thay đoạn .panel-box trong khối NEXTCHOICE PROFESSIONAL UI UPGRADE bằng:
-
-CSS
-.panel-box {
-  padding: 42px 38px;
-  background-color: #ffffff;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 251, 255, 0.84)), url('nenbando.jpg');
-  background-size: cover;
-  background-position: center;
-  border-color: #e2edf7;
-  border-radius: 24px;
-  box-shadow: 0 10px 34px rgba(31, 94, 153, .055);
-}
-Cập nhật điều hướng và nhãn mục Video:
-
-HTML
-<!-- Trong <nav id="mainNav"> -->
-<a href="#huong-dan">Luật chơi</a>
-HTML
-<!-- Trong <section id="video-qr"> -->
-<span class="section-pill">Thư viện Video AI giới thiệu về từng môn học</span>
-Cách kiểm tra sau khi sửa: Lưu file, mở trang trên trình duyệt, nhấn Ctrl + F5 (tải lại bỏ qua bộ nhớ đệm), kiểm tra các khung .panel-box thấy ảnh nenbando.jpg hiện mờ nhẹ phía sau, thanh menu hiển thị "Luật chơi" và khu vực video hiển thị "Thư viện Video AI giới thiệu về từng môn học".
-
-Bạn có muốn mình xuất lại toàn bộ file index.html hoàn chỉnh không?
-
-Có
-Hãy xuất lại toàn bộ mã nguồn file index.html hoàn chỉnh đã áp dụng các chỉnh sửa trên.
-
-Tệp index.html hoàn chỉnh đã được cập nhật và sẵn sàng tải về
-
-Biểu tượng HTML
-index
- HTML 
-Các nội dung đã áp dụng trong file:
-
-Khôi phục hiển thị ảnh nền nenbando.jpg cho các khối tiểu mục (.panel-box) bằng cách giảm độ đục lớp phủ trắng xuống 0.78 – 0.84 và bổ sung background-size: cover; background-position: center; ở phần CSS nâng cấp cuối trang.
-
-Đổi mục "Cách chơi" trên thanh điều hướng thành "Luật chơi".
-
-Đổi nhãn "Video AI từng môn trên TikTok & Mã QR" thành "Thư viện Video AI giới thiệu về từng môn học".
-
-Bạn chỉ cần đặt file index.html này vào cùng thư mục chứa tệp ảnh nenbando.jpg (và các ảnh đi kèm khác) rồi tải lại trang (Ctrl + F5) để kiểm tra.
-
-lỗi phông chữ ở nhiều phần. Và thừa ra đoạn chữ ở đầu trang. Hãy chỉnh sửa hoàn thiện mã code
-
-Đã kiểm tra cả hai ảnh chụp màn hình và xử lý triệt để hai vấn đề bạn gặp phải:
-
-1. Xử lý đoạn chữ thừa ở đầu trang
-Trong ảnh đầu trang có dính nguyên văn lịch sử trò chuyện và phần giải thích từ phản hồi trước (Gemini Cuộc trò chuyện mới... Đã kiểm tra file index.html...) do thao tác copy-paste nhầm từ giao diện chat/trang trước vào đầu file index.html.
-
-Đã làm sạch hoàn toàn phần đầu tài liệu, bắt đầu chuẩn từ <!DOCTYPE html> đến </html>.
-
-2. Khắc phục lỗi phông chữ ở nhiều phần
-Trong bản trước, một số phần tử như .section-pill, .btn, .badge, .floating-actions dùng Montserrat (nhưng thiết lập letter-spacing hoặc font-size nhỏ, hoặc thiếu font dự phòng chuẩn tiếng Việt) khiến dấu tiếng Việt ở chữ in hoa/tiêu đề phụ nhìn lệch hoặc thô (THƯ VIỆN VIDEO AI GIỚI THIỆU VỀ TỪNG MÔN HỌC, 10 Video giới thiệu Môn học...).
-
-Đã đồng bộ lại hệ thống biến phông chữ:
-
-Be Vietnam Pro làm phông chính (--font-body) cho toàn bộ nội dung tiếng Việt, nút bấm, nhãn .section-pill, .badge — hiển thị dấu tiếng Việt rõ nét, cân đối.
-
-Montserrat kết hợp fallback Be Vietnam Pro (--font-heading) cho tiêu đề chính (h1, h2, h3) với letter-spacing nhẹ (-0.02em đến -0.035em) để không bị dính dấu tiếng Việt.
-
-Khai báo font-family: inherit cho button, input, select, textarea để các ô nhập liệu và nút bấm không rơi về phông mặc định của trình duyệt.
-
-Tệp index.html hoàn chỉnh đã được cập nhật và sẵn sàng tải về:
-
-Biểu tượng HTML
-index
- HTML 
-
-
-
-
-
-
-Gemini là một AI và có thể mắc sai sót.
-
-Đang phân tích
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NextChoice Card – Giải mã lựa chọn</title>
-  <meta name="description" content="NextChoice Card – Bộ học liệu hướng nghiệp tương tác gồm 129 thẻ bài và Bản đồ hành trình 3 Trạm, giúp học sinh khám phá môn học, ngành nghề và năng lực bản thân." />
-  <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
@@ -162,23 +13,20 @@ Gemini là một AI và có thể mắc sai sót.
       --bg-sky-soft: #f4fafe;
       --bg-cream: #fcfaf5;
       --bg-card: #ffffff;
-      --blue-main: #155fbd;
-      --blue-bright: #247fe0;
-      --blue-deep: #104b98;
-      --blue-text: #496987;
-      --orange: #f47b20;
+      --blue-main: #1967d2;
+      --blue-bright: #2185e8;
+      --blue-deep: #1552ad;
+      --blue-text: #2c62a8;
+      --orange: #f57c20;
       --orange-hover: #df6910;
       --teal: #159a8c;
       --purple: #6b5ce7;
-      --border-soft: #d8e8f7;
+      --border-soft: #cde2f5;
       --border-warm: #e6dfd1;
-      --shadow-sm: 0 8px 26px rgba(26, 91, 158, 0.07);
-      --shadow-md: 0 18px 48px rgba(26, 91, 158, 0.11);
+      --shadow-sm: 0 6px 20px rgba(25, 103, 210, 0.08);
+      --shadow-md: 0 12px 32px rgba(25, 103, 210, 0.12);
       --radius-lg: 20px;
       --radius-md: 14px;
-      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-heading: 'Montserrat', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-script: 'Pacifico', cursive;
     }
 
     * {
@@ -192,23 +40,16 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     body {
-      font-family: var(--font-body);
-      background-color: #f5f9fd;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-sky);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 36%),
         radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 42%),
-        linear-gradient(180deg, #eef6fd 0%, #f5f9fd 48%, #edf5fc 100%);
-      color: #173f6d;
-      line-height: 1.7;
+        linear-gradient(180deg, #e3f1fc 0%, #eff7fe 48%, #e6f2fc 100%);
+      color: var(--blue-main);
+      line-height: 1.6;
       position: relative;
       overflow-x: hidden;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font-family: inherit;
     }
 
     img {
@@ -223,9 +64,9 @@ Gemini là một AI và có thể mắc sai sót.
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
       position: relative;
       z-index: 2;
     }
@@ -255,9 +96,9 @@ Gemini là một AI và có thể mắc sai sót.
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e5eef7;
+      border-bottom: 1px solid var(--border-soft);
       box-shadow: 0 2px 14px rgba(25, 103, 210, 0.06);
     }
 
@@ -265,7 +106,7 @@ Gemini là một AI và có thể mắc sai sót.
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
+      height: 76px;
       gap: 16px;
     }
 
@@ -273,24 +114,22 @@ Gemini là một AI và có thể mắc sai sót.
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-shrink: 0;
     }
 
     .brand img {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       border-radius: 50%;
     }
 
     .brand-text strong {
       display: block;
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       font-size: 1.02rem;
       font-weight: 800;
       color: var(--blue-main);
       line-height: 1.2;
-      letter-spacing: -0.025em;
     }
 
     .brand-text span {
@@ -302,16 +141,15 @@ Gemini là một AI và có thể mắc sai sót.
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
-      font-size: 0.84rem;
+      gap: 6px;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--blue-main);
     }
 
     .nav-links a {
-      padding: 9px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
-      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -326,33 +164,30 @@ Gemini là một AI và có thể mắc sai sót.
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 46px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      font-family: var(--font-body);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       cursor: pointer;
       border: none;
       transition: all 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #ff913d 0%, #f47718 100%);
+      background: linear-gradient(135deg, #ff8b2b 0%, var(--orange) 100%);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(244, 123, 32, 0.22);
+      box-shadow: 0 6px 16px rgba(245, 124, 32, 0.28);
     }
 
     .btn-primary:hover {
       background: linear-gradient(135deg, #f57c20 0%, var(--orange-hover) 100%);
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(244, 123, 32, 0.28);
     }
 
     .btn-outline {
       background: #fff;
       color: var(--blue-main);
-      border: 1.5px solid #c9def2;
+      border: 1.5px solid var(--border-soft);
     }
 
     .btn-outline:hover {
@@ -361,117 +196,67 @@ Gemini là một AI và có thể mắc sai sót.
       transform: translateY(-2px);
     }
 
+    /* KHOANG NỀN NENBANDO.JPG CHO CÁC Ô */
+    .section-block {
+      padding: 44px 0;
+    }
+
+    .panel-box {
+      background-color: rgba(255, 255, 255, 0.92);
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(244, 250, 255, 0.86) 100%),
+        url('nenbando.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 44px 36px;
+      box-shadow: var(--shadow-sm);
+    }
+
     /* HERO */
     .hero {
-      padding: 48px 0 28px;
+      padding: 48px 0 36px;
     }
 
     .hero-panel {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ffffff 0%, #f6fbff 100%);
-      border: 1px solid #e0edf8;
-      border-radius: 28px;
-      padding: 52px 48px;
-      box-shadow: 0 20px 55px rgba(31, 94, 153, 0.09);
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      right: -170px;
-      top: -190px;
-      background: rgba(45, 137, 225, 0.055);
-      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 248, 255, 0.94) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 30px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow-md);
     }
 
     .hero-grid {
-      position: relative;
-      z-index: 1;
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 48px;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 40px;
       align-items: center;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      color: #2476c9;
-      background: #edf6ff;
-      border: 1px solid #d9eafa;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: var(--font-body);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .hero-eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #f47b20;
     }
 
     .hero h1 {
-      font-family: var(--font-heading);
-      font-size: clamp(2.1rem, 3.9vw, 3.05rem);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.05rem, 3.7vw, 2.9rem);
       font-weight: 900;
       color: var(--blue-main);
-      line-height: 1.15;
-      letter-spacing: -0.035em;
-      margin-bottom: 14px;
+      line-height: 1.18;
+      margin-bottom: 12px;
     }
 
     .hero-slogan {
-      font-family: var(--font-body);
-      font-size: 1.02rem;
-      line-height: 1.6;
-      font-weight: 800;
-      color: #ed781e;
-      margin-bottom: 15px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.32rem;
+      font-weight: 400;
+      color: var(--orange);
+      margin-bottom: 16px;
+      letter-spacing: 0.01em;
     }
 
     .hero p {
-      color: #526f8e;
-      font-size: 0.96rem;
-      line-height: 1.85;
-      margin-bottom: 22px;
+      color: var(--blue-text);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
       max-width: 520px;
-    }
-
-    .hero-proof {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 0 0 24px;
-    }
-
-    .hero-proof span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 9px;
-      background: #f0f7fe;
-      color: #28649f;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .hero-proof span::before {
-      content: "✓";
-      color: #159a8c;
-      font-weight: 900;
     }
 
     .hero-actions {
@@ -482,139 +267,55 @@ Gemini là một AI và có thể mắc sai sót.
 
     .hero-media {
       background: #fff;
-      padding: 10px;
-      border-radius: 20px;
-      box-shadow: 0 16px 36px rgba(31, 94, 153, 0.12);
-      border: 1px solid #e0ebf6;
+      padding: 12px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-soft);
     }
 
     .hero-media img {
       width: 100%;
-      aspect-ratio: 1.34 / 1;
-      border-radius: 14px;
+      border-radius: 16px;
       object-fit: cover;
-    }
-
-    /* VALUE SECTION */
-    .value-section {
-      padding: 34px 0 20px;
-    }
-
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .value-card {
-      background: #fff;
-      border: 1px solid #e1edf7;
-      border-radius: 18px;
-      padding: 24px 22px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .value-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .value-icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: #edf6ff;
-      color: #1d73ce;
-      font-size: 1.3rem;
-      margin-bottom: 15px;
-    }
-
-    .value-card:nth-child(2) .value-icon {
-      background: #eaf8f5;
-      color: #159a8c;
-    }
-
-    .value-card:nth-child(3) .value-icon {
-      background: #fff3e9;
-      color: #ed781e;
-    }
-
-    .value-card h3 {
-      color: #185da9;
-      font-family: var(--font-heading);
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 7px;
-    }
-
-    .value-card p {
-      color: #617b96;
-      font-size: 0.88rem;
-      line-height: 1.75;
-    }
-
-    /* KHOANG NỀN NENBANDO.JPG CHO CÁC Ô TIỂU MỤC */
-    .section-block {
-      padding: 34px 0;
-    }
-
-    .panel-box {
-      padding: 42px 38px;
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 251, 255, 0.84) 100%),
-        url('nenbando.jpg');
-      background-size: cover;
-      background-position: center;
-      border: 1px solid #e2edf7;
-      border-radius: 24px;
-      box-shadow: 0 10px 34px rgba(31, 94, 153, 0.055);
     }
 
     /* SECTION HEADER */
     .section-head {
       text-align: center;
-      max-width: 800px;
-      margin: 0 auto 30px;
+      max-width: 780px;
+      margin: 0 auto 32px;
     }
 
     .section-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #f0f7fe;
-      color: #2476c9;
-      border: 1px solid #dfecf8;
-      padding: 6px 16px;
+      background: #ffffff;
+      color: var(--blue-bright);
+      border: 1px solid var(--border-soft);
+      padding: 6px 18px;
       border-radius: 999px;
-      font-family: var(--font-body);
-      font-size: 0.76rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       margin-bottom: 12px;
-      line-height: 1.4;
+      box-shadow: 0 3px 10px rgba(25, 103, 210, 0.06);
     }
 
     .section-head h2 {
-      font-family: var(--font-heading);
-      font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
       font-weight: 800;
-      color: #174f91;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
+      color: var(--blue-main);
       margin-bottom: 10px;
     }
 
     .section-head p {
-      color: #637d98;
+      color: var(--blue-text);
       font-size: 0.96rem;
       font-weight: 500;
-      line-height: 1.8;
     }
 
     /* MAP SECTION */
@@ -625,9 +326,9 @@ Gemini là một AI và có thể mắc sai sót.
       padding: 12px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid #e1edf7;
+      border: 1px solid var(--border-soft);
       background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 24px rgba(31, 94, 153, 0.07);
+      box-shadow: var(--shadow-sm);
       cursor: zoom-in;
     }
 
@@ -643,28 +344,21 @@ Gemini là một AI và có thể mắc sai sót.
     .stations-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .station-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #e1edf7;
-      border-radius: 16px;
-      padding: 21px;
-      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .station-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .station-card h3 {
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       font-size: 0.94rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--blue-bright);
       margin-bottom: 6px;
     }
@@ -682,9 +376,8 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .station-card p {
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--blue-text);
-      line-height: 1.7;
     }
 
     /* CARDS 129 SECTION */
@@ -703,19 +396,13 @@ Gemini là một AI và có thể mắc sai sót.
 
     .deck-card {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #e1edf7;
-      border-radius: 18px;
-      padding: 19px;
-      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .deck-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
     }
 
     .deck-header {
@@ -726,17 +413,15 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .deck-header h3 {
-      font-family: var(--font-heading);
-      font-size: 0.98rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--blue-main);
     }
 
     .badge {
       background: #e8f3fd;
       color: var(--blue-bright);
-      font-family: var(--font-body);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 12px;
@@ -749,7 +434,7 @@ Gemini là một AI và có thể mắc sai sót.
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border-soft);
-      background: #f4f8fc;
+      background: var(--bg-sky-soft);
       aspect-ratio: 4 / 3;
       cursor: zoom-in;
     }
@@ -757,7 +442,7 @@ Gemini là một AI và có thể mắc sai sót.
     .deck-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       transition: transform 0.3s ease;
     }
 
@@ -768,16 +453,15 @@ Gemini là một AI và có thể mắc sai sót.
     .deck-card p {
       font-size: 0.88rem;
       color: var(--blue-text);
-      line-height: 1.7;
     }
 
     /* RULES */
     .curriculum-quote {
-      background: #f4f9fe;
-      border-left: 5px solid #287ed0;
-      border-top: 1px solid #dceafa;
-      border-right: 1px solid #dceafa;
-      border-bottom: 1px solid #dceafa;
+      background: rgba(255, 255, 255, 0.96);
+      border-left: 5px solid var(--blue-bright);
+      border-top: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 18px 22px;
       margin-bottom: 24px;
@@ -788,15 +472,14 @@ Gemini là một AI và có thể mắc sai sót.
       font-size: 0.94rem;
       font-weight: 600;
       color: var(--blue-main);
-      line-height: 1.75;
     }
 
     .rule-poster-card {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #e1edf7;
+      border: 1px solid var(--border-soft);
       border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
+      box-shadow: var(--shadow-sm);
     }
 
     .rule-poster-header {
@@ -809,10 +492,9 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .rule-poster-header h3 {
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
       color: var(--blue-main);
     }
 
@@ -824,7 +506,6 @@ Gemini là một AI và có thể mắc sai sót.
       border-radius: 14px;
       border: 1px solid var(--border-soft);
       background: var(--bg-sky-soft);
-      box-shadow: 0 8px 24px rgba(31, 94, 153, 0.07);
       cursor: zoom-in;
     }
 
@@ -845,35 +526,26 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .subject-link {
-      background: #fff;
-      border: 1.5px solid #e0ebf5;
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
       padding: 16px 14px;
       text-align: center;
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 0.88rem;
-      letter-spacing: -0.015em;
       color: var(--blue-main);
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 68px;
-    }
-
-    .subject-link::before {
-      content: "▶";
-      color: #f47b20;
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      margin-right: 8px;
+      min-height: 62px;
     }
 
     .subject-link:hover {
-      border-color: #f5a15f;
-      background: #fff8f2;
+      border-color: var(--orange);
+      background: #fff6ed;
       color: var(--orange);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(245, 124, 32, 0.16);
@@ -889,10 +561,10 @@ Gemini là một AI và có thể mắc sai sót.
 
     .product-summary {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #e1edf7;
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -908,8 +580,8 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .price-box {
-      background: #f2f8fe;
-      border: 1px solid #deebf7;
+      background: var(--bg-sky-soft);
+      border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 14px 16px;
     }
@@ -924,21 +596,20 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .price-label {
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       font-size: 0.86rem;
       font-weight: 800;
       color: var(--blue-main);
     }
 
     .price-tag {
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       font-size: 1.45rem;
       font-weight: 900;
       color: var(--orange);
     }
 
     .price-tag small {
-      font-family: var(--font-body);
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--blue-text);
@@ -951,7 +622,6 @@ Gemini là một AI và có thể mắc sai sót.
       border: 1px dashed #9ec8f0;
       border-radius: 10px;
       padding: 8px 12px;
-      line-height: 1.65;
     }
 
     .bulk-note strong {
@@ -959,11 +629,10 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .product-summary h3 {
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       color: var(--blue-main);
       font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
@@ -979,10 +648,10 @@ Gemini là một AI và có thể mắc sai sót.
 
     .order-form {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #e1edf7;
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
     }
 
     .form-row {
@@ -1009,11 +678,11 @@ Gemini là một AI và có thể mắc sai sót.
     .form-group textarea {
       width: 100%;
       padding: 11px 13px;
-      min-height: 46px;
-      border: 1px solid #d8e6f3;
+      border: 1px solid #c2dcf5;
       border-radius: 10px;
+      font-family: inherit;
       font-size: 0.92rem;
-      color: #254f78;
+      color: var(--blue-main);
       background: #fff;
     }
 
@@ -1021,13 +690,12 @@ Gemini là một AI và có thể mắc sai sót.
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: #3489d8;
-      box-shadow: 0 0 0 3px rgba(52, 137, 216, 0.1);
+      border-color: var(--blue-bright);
     }
 
     .estimate-bar {
-      background: #f2f8fe;
-      border: 1px solid #deebf7;
+      background: var(--bg-sky-soft);
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -1040,7 +708,7 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .estimate-bar strong {
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       color: var(--orange);
       font-size: 1.08rem;
       font-weight: 800;
@@ -1054,22 +722,18 @@ Gemini là một AI và có thể mắc sai sót.
 
     .form-status {
       margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #eef8f2;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #187345;
-      line-height: 1.65;
+      color: #166534;
       display: none;
     }
 
     /* FOOTER */
     footer {
-      background: #fff;
-      border-top: 1px solid #e4edf6;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid var(--border-soft);
       padding: 28px 0;
-      margin-top: 36px;
+      margin-top: 28px;
       font-size: 0.88rem;
       color: var(--blue-text);
     }
@@ -1096,14 +760,8 @@ Gemini là một AI và có thể mắc sai sót.
 
     .footer-brand strong {
       display: block;
-      font-family: var(--font-heading);
+      font-family: 'Montserrat', sans-serif;
       color: var(--blue-main);
-    }
-
-    .footer-brand span {
-      display: block;
-      font-size: 0.82rem;
-      margin-top: 3px;
     }
 
     .footer-contact {
@@ -1123,7 +781,7 @@ Gemini là một AI và có thể mắc sai sót.
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #eff7ff;
+      background: var(--bg-sky);
       border: 1px solid var(--border-soft);
       padding: 5px 12px;
       border-radius: 999px;
@@ -1131,62 +789,10 @@ Gemini là một AI và có thể mắc sai sót.
       color: var(--blue-bright);
     }
 
-    .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid #dce9f5;
-      border-radius: 12px;
-      background: #fff;
-      color: #155fbd;
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-
-    .floating-actions {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 150;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .float-btn {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: #fff;
-      font-family: var(--font-body);
-      font-weight: 800;
-      box-shadow: 0 8px 22px rgba(20, 75, 130, 0.2);
-      transition: transform 0.2s ease;
-    }
-
-    .float-btn:hover {
-      transform: translateY(-3px);
-    }
-
-    .float-zalo {
-      background: #0879df;
-      font-size: 0.78rem;
-    }
-
-    .float-top {
-      background: #f47b20;
-      font-size: 1.1rem;
-      border: 0;
-      cursor: pointer;
-    }
-
     .lightbox {
       position: fixed;
       inset: 0;
       background: rgba(21, 82, 173, 0.84);
-      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1205,7 +811,6 @@ Gemini là một AI và có thể mắc sai sót.
       border-radius: 18px;
       padding: 14px;
       position: relative;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
     }
 
     .lightbox-inner img {
@@ -1238,77 +843,7 @@ Gemini là một AI và có thể mắc sai sót.
       cursor: pointer;
     }
 
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 3px solid rgba(36, 127, 224, 0.35);
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 1050px) {
-      .nav-links {
-        gap: 0;
-        font-size: 0.76rem;
-      }
-
-      .nav-links a {
-        padding: 8px 8px;
-      }
-
-      .hero-panel {
-        padding: 40px 34px;
-      }
-
-      .hero-grid {
-        gap: 30px;
-      }
-    }
-
     @media (max-width: 960px) {
-      .menu-toggle {
-        display: inline-grid;
-        place-items: center;
-        margin-left: auto;
-      }
-
-      .nav-wrap {
-        position: relative;
-        min-height: 70px;
-        gap: 12px;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: calc(100% + 1px);
-        left: 0;
-        right: 0;
-        padding: 12px;
-        background: #fff;
-        border: 1px solid #e4edf6;
-        border-radius: 0 0 16px 16px;
-        box-shadow: 0 14px 25px rgba(20, 75, 130, 0.1);
-        flex-direction: column;
-        align-items: stretch;
-        z-index: 120;
-      }
-
-      .nav-links.is-open {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 11px 13px;
-      }
-
-      .nav-cta {
-        padding: 10px 14px;
-        min-height: 42px;
-        font-size: 0.8rem;
-      }
-
       .hero-grid,
       .order-grid {
         grid-template-columns: 1fr;
@@ -1326,6 +861,7 @@ Gemini là một AI và có thể mắc sai sót.
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .nav-links,
       .corner-leaf {
         display: none;
       }
@@ -1335,169 +871,16 @@ Gemini là một AI và có thể mắc sai sót.
       }
     }
 
-    @media (max-width: 680px) {
-      .container {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      .brand {
-        gap: 8px;
-      }
-
-      .brand img {
-        width: 40px;
-        height: 40px;
-      }
-
-      .brand-text strong {
-        font-size: 0.82rem;
-      }
-
-      .brand-text span {
-        font-size: 0.7rem;
-      }
-
-      .nav-cta {
-        display: none;
-      }
-
-      .hero {
-        padding: 24px 0 14px;
-      }
-
+    @media (max-width: 600px) {
+      .panel-box,
       .hero-panel {
-        padding: 28px 21px;
-        border-radius: 21px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .hero h1 {
-        font-size: clamp(2rem, 9vw, 2.6rem);
-      }
-
-      .hero-slogan {
-        font-size: 0.92rem;
-      }
-
-      .hero p {
-        font-size: 0.9rem;
-      }
-
-      .hero-media {
-        max-width: 560px;
-        margin: 0 auto;
-      }
-
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .hero-proof {
-        gap: 7px;
-      }
-
-      .hero-proof span {
-        font-size: 0.7rem;
-      }
-
-      .value-section {
-        padding: 22px 0 10px;
-      }
-
-      .value-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .value-card {
-        padding: 19px;
-        display: grid;
-        grid-template-columns: 44px 1fr;
-        column-gap: 13px;
-        align-items: start;
-      }
-
-      .value-icon {
-        grid-row: span 2;
-        margin: 0;
-      }
-
-      .value-card h3 {
-        margin: 0 0 4px;
-      }
-
-      .panel-box {
-        padding: 27px 17px;
-        border-radius: 19px;
-      }
-
-      .section-block {
-        padding: 20px 0;
-      }
-
-      .section-head h2 {
-        font-size: 1.55rem;
+        padding: 26px 18px;
       }
 
       .cards-grid-top,
-      .cards-grid-bottom,
       .stations-grid,
-      .qr-grid,
       .form-row {
         grid-template-columns: 1fr;
-      }
-
-      .deck-card {
-        padding: 15px;
-      }
-
-      .map-showcase-img img,
-      .rule-poster-img img {
-        max-height: 420px;
-      }
-
-      .order-form {
-        padding: 19px;
-      }
-
-      .footer-wrap,
-      .footer-contact,
-      .footer-brand {
-        align-items: flex-start;
-      }
-
-      .footer-brand span {
-        max-width: 260px;
-      }
-
-      .floating-actions {
-        right: 12px;
-        bottom: 12px;
-      }
-
-      .float-btn {
-        width: 44px;
-        height: 44px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
       }
     }
   </style>
@@ -1532,16 +915,15 @@ Gemini là một AI và có thể mắc sai sót.
         </div>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="mainNav" aria-label="Điều hướng chính">
+      <nav class="nav-links">
         <a href="#top" class="active-nav">Trang chủ</a>
-        <a href="#gia-tri">Giá trị sản phẩm</a>
-        <a href="#ban-do">Bản đồ hành trình</a>
-        <a href="#bo-the">Bộ thẻ học liệu</a>
-        <a href="#huong-dan">Luật chơi</a>
-        <a href="#video-qr">Thư viện Video</a>
+        <a href="#ban-do">Bản đồ 3 Trạm</a>
+        <a href="#bo-the">Khám phá 129 thẻ</a>
+        <a href="#huong-dan">Hành trình định hướng</a>
+        <a href="#video-qr">Video QR</a>
       </nav>
-      <a href="#dat-mua" class="btn btn-primary nav-cta">Đăng ký ngay</a>
+
+      <a href="#dat-mua" class="btn btn-primary">Đăng ký ngay</a>
     </div>
   </header>
 
@@ -1550,17 +932,11 @@ Gemini là một AI và có thể mắc sai sót.
       <div class="hero-panel">
         <div class="hero-grid">
           <div>
-            <div class="hero-eyebrow">Bộ học liệu hướng nghiệp tương tác</div>
             <h1>NextChoice Card — Giải mã lựa chọn</h1>
             <div class="hero-slogan">Khám phá bản thân – Chọn đúng hướng – Vững bước tương lai</div>
             <p>
               Bộ học liệu tương tác gồm <strong>129 thẻ bài</strong> và <strong>Bản đồ 3 Trạm</strong> giúp học sinh tự ghép môn học lựa chọn, tra cứu tổ hợp xét tuyển, đối chiếu ngành nghề và kiểm chứng năng lực bản thân theo Chương trình GDPT 2018.
             </p>
-            <div class="hero-proof" aria-label="Điểm nổi bật của sản phẩm">
-              <span>129 thẻ bài</span>
-              <span>Bản đồ 3 Trạm</span>
-              <span>Tích hợp Video QR</span>
-            </div>
             <div class="hero-actions">
               <a href="#bo-the" class="btn btn-primary">Khám phá bộ thẻ</a>
               <a href="#dat-mua" class="btn btn-outline">Đặt bộ sản phẩm (249.000đ)</a>
@@ -1571,33 +947,6 @@ Gemini là một AI và có thể mắc sai sót.
             <img src="bohopvabando.jpg" alt="Trọn bộ hộp đựng, các hộp thẻ, bản đồ A3 và tờ giới thiệu NextChoice Card" />
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="gia-tri" class="value-section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-pill">Giá trị cốt lõi</span>
-        <h2>Một hành trình – Ba bước khám phá tương lai</h2>
-        <p>NextChoice Card kết nối việc chọn môn học, tìm hiểu ngành nghề và tự nhận diện năng lực trong một trải nghiệm thống nhất.</p>
-      </div>
-      <div class="value-grid">
-        <article class="value-card">
-          <div class="value-icon" aria-hidden="true">✦</div>
-          <h3>Khám phá môn học &amp; tổ hợp</h3>
-          <p>Giúp học sinh tìm hiểu môn học lựa chọn, chủ động ghép và tra cứu các tổ hợp xét tuyển phù hợp với định hướng.</p>
-        </article>
-        <article class="value-card">
-          <div class="value-icon" aria-hidden="true">⌖</div>
-          <h3>Kết nối ngành nghề</h3>
-          <p>Mở rộng hiểu biết về các lĩnh vực nghề nghiệp, đối chiếu yêu cầu ngành học với tổ hợp môn tham khảo.</p>
-        </article>
-        <article class="value-card">
-          <div class="value-icon" aria-hidden="true">◎</div>
-          <h3>Nhận diện năng lực bản thân</h3>
-          <p>Khuyến khích học sinh soi chiếu biểu hiện thực tế, nhận ra điểm mạnh và cân nhắc điều chỉnh lựa chọn.</p>
-        </article>
       </div>
     </div>
   </section>
@@ -1739,9 +1088,9 @@ Gemini là một AI và có thể mắc sai sót.
     <div class="container">
       <div class="panel-box">
         <div class="section-head">
-          <span class="section-pill">Thư viện Video AI giới thiệu về từng môn học</span>
+          <span class="section-pill">Video AI từng môn trên TikTok &amp; Mã QR</span>
           <h2>10 Video giới thiệu Môn học</h2>
-          <p>Chọn môn học để xem video giới thiệu đặc trưng môn học và gợi ý định hướng liên quan.</p>
+          <p>Ấn vào bộ môn nào sẽ mở thẳng video TikTok về bộ môn đó.</p>
         </div>
 
         <div class="qr-grid" id="subjectList">
@@ -1838,7 +1187,7 @@ Gemini là một AI và có thể mắc sai sót.
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">Gửi đăng ký</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite">Thông tin đăng ký đã được chuẩn bị trong email. Vui lòng kiểm tra và nhấn Gửi trong ứng dụng email để hoàn tất.</p>
+            <p class="form-status" id="formStatus">Cảm ơn bạn! Thông tin đăng ký đã được ghi nhận, nhóm dự án NextChoice Card sẽ liên hệ qua SĐT/Zalo hoặc Email sớm nhất.</p>
           </form>
         </div>
       </div>
@@ -1863,11 +1212,6 @@ Gemini là một AI và có thể mắc sai sót.
       </div>
     </div>
   </footer>
-
-  <div class="floating-actions" aria-label="Liên hệ nhanh và điều hướng">
-    <a class="float-btn float-zalo" href="https://zalo.me/0974857914" target="_blank" rel="noopener noreferrer" aria-label="Liên hệ qua Zalo" title="Liên hệ Zalo">Zalo</a>
-    <button class="float-btn float-top" type="button" id="backToTop" aria-label="Về đầu trang" title="Về đầu trang">↑</button>
-  </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-inner">
@@ -1927,55 +1271,10 @@ Gemini là một AI và có thể mắc sai sót.
 
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!orderForm.reportValidity()) return;
-
-      const data = new FormData(orderForm);
-      const qty = Math.max(1, parseInt(data.get('quantity'), 10) || 1);
-      const total = (qty * UNIT_PRICE).toLocaleString('vi-VN') + 'đ';
-      const subject = 'Đăng ký NextChoice Card – ' + (data.get('fullName') || 'Khách hàng');
-      const body = [
-        'THÔNG TIN ĐĂNG KÝ NEXTCHOICE CARD',
-        'Họ và tên: ' + (data.get('fullName') || ''),
-        'Số điện thoại/Zalo hoặc Email: ' + (data.get('phone') || ''),
-        'Địa chỉ: ' + (data.get('address') || 'Chưa cung cấp'),
-        'Nhu cầu: ' + (data.get('need') || ''),
-        'Số lượng: ' + qty + ' bộ',
-        'Tạm tính theo giá niêm yết: ' + total,
-        'Ghi chú: ' + (data.get('note') || 'Không có'),
-        '',
-        'Tôi gửi thông tin này để được nhóm dự án tư vấn và xác nhận đơn hàng.'
-      ].join('
-');
-
       formStatus.style.display = 'block';
-      window.location.href = 'mailto:nextchoicecard@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Đóng menu' : 'Mở menu');
-      menuToggle.textContent = isOpen ? '×' : '☰';
-    });
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Mở menu');
-        menuToggle.textContent = '☰';
-      });
-    });
-
-    document.getElementById('backToTop').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') lightbox.classList.remove('open');
+      orderForm.reset();
+      updateEstimate();
     });
   </script>
 </body>
 </html>
-index.html
-Đang hiển thị index.html.
