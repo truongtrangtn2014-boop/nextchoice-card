@@ -111,6 +111,31 @@ Khôi phục hiển thị ảnh nền nenbando.jpg cho các khối tiểu mục 
 
 Bạn chỉ cần đặt file index.html này vào cùng thư mục chứa tệp ảnh nenbando.jpg (và các ảnh đi kèm khác) rồi tải lại trang (Ctrl + F5) để kiểm tra.
 
+lỗi phông chữ ở nhiều phần. Và thừa ra đoạn chữ ở đầu trang. Hãy chỉnh sửa hoàn thiện mã code
+
+Đã kiểm tra cả hai ảnh chụp màn hình và xử lý triệt để hai vấn đề bạn gặp phải:
+
+1. Xử lý đoạn chữ thừa ở đầu trang
+Trong ảnh đầu trang có dính nguyên văn lịch sử trò chuyện và phần giải thích từ phản hồi trước (Gemini Cuộc trò chuyện mới... Đã kiểm tra file index.html...) do thao tác copy-paste nhầm từ giao diện chat/trang trước vào đầu file index.html.
+
+Đã làm sạch hoàn toàn phần đầu tài liệu, bắt đầu chuẩn từ <!DOCTYPE html> đến </html>.
+
+2. Khắc phục lỗi phông chữ ở nhiều phần
+Trong bản trước, một số phần tử như .section-pill, .btn, .badge, .floating-actions dùng Montserrat (nhưng thiết lập letter-spacing hoặc font-size nhỏ, hoặc thiếu font dự phòng chuẩn tiếng Việt) khiến dấu tiếng Việt ở chữ in hoa/tiêu đề phụ nhìn lệch hoặc thô (THƯ VIỆN VIDEO AI GIỚI THIỆU VỀ TỪNG MÔN HỌC, 10 Video giới thiệu Môn học...).
+
+Đã đồng bộ lại hệ thống biến phông chữ:
+
+Be Vietnam Pro làm phông chính (--font-body) cho toàn bộ nội dung tiếng Việt, nút bấm, nhãn .section-pill, .badge — hiển thị dấu tiếng Việt rõ nét, cân đối.
+
+Montserrat kết hợp fallback Be Vietnam Pro (--font-heading) cho tiêu đề chính (h1, h2, h3) với letter-spacing nhẹ (-0.02em đến -0.035em) để không bị dính dấu tiếng Việt.
+
+Khai báo font-family: inherit cho button, input, select, textarea để các ô nhập liệu và nút bấm không rơi về phông mặc định của trình duyệt.
+
+Tệp index.html hoàn chỉnh đã được cập nhật và sẵn sàng tải về:
+
+Biểu tượng HTML
+index
+ HTML 
 
 
 
@@ -137,20 +162,23 @@ Gemini là một AI và có thể mắc sai sót.
       --bg-sky-soft: #f4fafe;
       --bg-cream: #fcfaf5;
       --bg-card: #ffffff;
-      --blue-main: #1967d2;
-      --blue-bright: #2185e8;
-      --blue-deep: #1552ad;
-      --blue-text: #2c62a8;
-      --orange: #f57c20;
+      --blue-main: #155fbd;
+      --blue-bright: #247fe0;
+      --blue-deep: #104b98;
+      --blue-text: #496987;
+      --orange: #f47b20;
       --orange-hover: #df6910;
       --teal: #159a8c;
       --purple: #6b5ce7;
-      --border-soft: #cde2f5;
+      --border-soft: #d8e8f7;
       --border-warm: #e6dfd1;
-      --shadow-sm: 0 6px 20px rgba(25, 103, 210, 0.08);
-      --shadow-md: 0 12px 32px rgba(25, 103, 210, 0.12);
+      --shadow-sm: 0 8px 26px rgba(26, 91, 158, 0.07);
+      --shadow-md: 0 18px 48px rgba(26, 91, 158, 0.11);
       --radius-lg: 20px;
       --radius-md: 14px;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Montserrat', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-script: 'Pacifico', cursive;
     }
 
     * {
@@ -164,16 +192,23 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: var(--bg-sky);
+      font-family: var(--font-body);
+      background-color: #f5f9fd;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 36%),
         radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 42%),
-        linear-gradient(180deg, #e3f1fc 0%, #eff7fe 48%, #e6f2fc 100%);
-      color: var(--blue-main);
-      line-height: 1.6;
+        linear-gradient(180deg, #eef6fd 0%, #f5f9fd 48%, #edf5fc 100%);
+      color: #173f6d;
+      line-height: 1.7;
       position: relative;
       overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
     }
 
     img {
@@ -188,9 +223,9 @@ Gemini là một AI và có thể mắc sai sót.
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
       position: relative;
       z-index: 2;
     }
@@ -220,9 +255,9 @@ Gemini là một AI và có thể mắc sai sót.
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid #e5eef7;
       box-shadow: 0 2px 14px rgba(25, 103, 210, 0.06);
     }
 
@@ -230,7 +265,7 @@ Gemini là một AI và có thể mắc sai sót.
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      min-height: 76px;
       gap: 16px;
     }
 
@@ -238,22 +273,24 @@ Gemini là một AI và có thể mắc sai sót.
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
     }
 
     .brand img {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
       border-radius: 50%;
     }
 
     .brand-text strong {
       display: block;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.02rem;
       font-weight: 800;
       color: var(--blue-main);
       line-height: 1.2;
+      letter-spacing: -0.025em;
     }
 
     .brand-text span {
@@ -265,15 +302,16 @@ Gemini là một AI và có thể mắc sai sót.
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
+      gap: 4px;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--blue-main);
     }
 
     .nav-links a {
-      padding: 8px 13px;
+      padding: 9px 12px;
       border-radius: 999px;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -288,30 +326,33 @@ Gemini là một AI và có thể mắc sai sót.
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      min-height: 46px;
+      padding: 12px 22px;
       border-radius: 999px;
+      font-family: var(--font-body);
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       cursor: pointer;
       border: none;
       transition: all 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #ff8b2b 0%, var(--orange) 100%);
+      background: linear-gradient(135deg, #ff913d 0%, #f47718 100%);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(245, 124, 32, 0.28);
+      box-shadow: 0 8px 20px rgba(244, 123, 32, 0.22);
     }
 
     .btn-primary:hover {
       background: linear-gradient(135deg, #f57c20 0%, var(--orange-hover) 100%);
       transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(244, 123, 32, 0.28);
     }
 
     .btn-outline {
       background: #fff;
       color: var(--blue-main);
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid #c9def2;
     }
 
     .btn-outline:hover {
@@ -320,67 +361,117 @@ Gemini là một AI và có thể mắc sai sót.
       transform: translateY(-2px);
     }
 
-    /* KHOANG NỀN NENBANDO.JPG CHO CÁC Ô */
-    .section-block {
-      padding: 44px 0;
-    }
-
-    .panel-box {
-      background-color: rgba(255, 255, 255, 0.92);
-      background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 250, 255, 0.84) 100%),
-        url('nenbando.jpg');
-      background-size: cover;
-      background-position: center;
-      border: 1px solid var(--border-soft);
-      border-radius: 28px;
-      padding: 44px 36px;
-      box-shadow: var(--shadow-sm);
-    }
-
     /* HERO */
     .hero {
-      padding: 48px 0 36px;
+      padding: 48px 0 28px;
     }
 
     .hero-panel {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 248, 255, 0.94) 100%);
-      border: 1px solid var(--border-soft);
-      border-radius: 30px;
-      padding: 44px 40px;
-      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f6fbff 100%);
+      border: 1px solid #e0edf8;
+      border-radius: 28px;
+      padding: 52px 48px;
+      box-shadow: 0 20px 55px rgba(31, 94, 153, 0.09);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      right: -170px;
+      top: -190px;
+      background: rgba(45, 137, 225, 0.055);
+      pointer-events: none;
     }
 
     .hero-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 1.02fr 1.18fr;
-      gap: 40px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
       align-items: center;
     }
 
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: #2476c9;
+      background: #edf6ff;
+      border: 1px solid #d9eafa;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f47b20;
+    }
+
     .hero h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2.05rem, 3.7vw, 2.9rem);
+      font-family: var(--font-heading);
+      font-size: clamp(2.1rem, 3.9vw, 3.05rem);
       font-weight: 900;
       color: var(--blue-main);
-      line-height: 1.18;
-      margin-bottom: 12px;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
     }
 
     .hero-slogan {
-      font-family: 'Pacifico', cursive;
-      font-size: 1.32rem;
-      font-weight: 400;
-      color: var(--orange);
-      margin-bottom: 16px;
-      letter-spacing: 0.01em;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      line-height: 1.6;
+      font-weight: 800;
+      color: #ed781e;
+      margin-bottom: 15px;
     }
 
     .hero p {
-      color: var(--blue-text);
-      font-size: 0.98rem;
-      margin-bottom: 26px;
+      color: #526f8e;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      margin-bottom: 22px;
       max-width: 520px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 24px;
+    }
+
+    .hero-proof span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: #f0f7fe;
+      color: #28649f;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-proof span::before {
+      content: "✓";
+      color: #159a8c;
+      font-weight: 900;
     }
 
     .hero-actions {
@@ -391,55 +482,139 @@ Gemini là một AI và có thể mắc sai sót.
 
     .hero-media {
       background: #fff;
-      padding: 12px;
-      border-radius: 22px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-soft);
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(31, 94, 153, 0.12);
+      border: 1px solid #e0ebf6;
     }
 
     .hero-media img {
       width: 100%;
-      border-radius: 16px;
+      aspect-ratio: 1.34 / 1;
+      border-radius: 14px;
       object-fit: cover;
+    }
+
+    /* VALUE SECTION */
+    .value-section {
+      padding: 34px 0 20px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .value-card {
+      background: #fff;
+      border: 1px solid #e1edf7;
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #edf6ff;
+      color: #1d73ce;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    .value-card:nth-child(2) .value-icon {
+      background: #eaf8f5;
+      color: #159a8c;
+    }
+
+    .value-card:nth-child(3) .value-icon {
+      background: #fff3e9;
+      color: #ed781e;
+    }
+
+    .value-card h3 {
+      color: #185da9;
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 7px;
+    }
+
+    .value-card p {
+      color: #617b96;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    /* KHOANG NỀN NENBANDO.JPG CHO CÁC Ô TIỂU MỤC */
+    .section-block {
+      padding: 34px 0;
+    }
+
+    .panel-box {
+      padding: 42px 38px;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 251, 255, 0.84) 100%),
+        url('nenbando.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #e2edf7;
+      border-radius: 24px;
+      box-shadow: 0 10px 34px rgba(31, 94, 153, 0.055);
     }
 
     /* SECTION HEADER */
     .section-head {
       text-align: center;
-      max-width: 780px;
-      margin: 0 auto 32px;
+      max-width: 800px;
+      margin: 0 auto 30px;
     }
 
     .section-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #ffffff;
-      color: var(--blue-bright);
-      border: 1px solid var(--border-soft);
-      padding: 6px 18px;
+      background: #f0f7fe;
+      color: #2476c9;
+      border: 1px solid #dfecf8;
+      padding: 6px 16px;
       border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.78rem;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(25, 103, 210, 0.06);
+      line-height: 1.4;
     }
 
     .section-head h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-family: var(--font-heading);
+      font-size: clamp(1.55rem, 2.7vw, 2.1rem);
       font-weight: 800;
-      color: var(--blue-main);
+      color: #174f91;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
       margin-bottom: 10px;
     }
 
     .section-head p {
-      color: var(--blue-text);
+      color: #637d98;
       font-size: 0.96rem;
       font-weight: 500;
+      line-height: 1.8;
     }
 
     /* MAP SECTION */
@@ -450,9 +625,9 @@ Gemini là một AI và có thể mắc sai sót.
       padding: 12px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--border-soft);
+      border: 1px solid #e1edf7;
       background: rgba(255, 255, 255, 0.96);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 8px 24px rgba(31, 94, 153, 0.07);
       cursor: zoom-in;
     }
 
@@ -468,21 +643,28 @@ Gemini là một AI và có thể mắc sai sót.
     .stations-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     .station-card {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e1edf7;
+      border-radius: 16px;
+      padding: 21px;
+      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .station-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
 
     .station-card h3 {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       font-size: 0.94rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--blue-bright);
       margin-bottom: 6px;
     }
@@ -500,8 +682,9 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .station-card p {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--blue-text);
+      line-height: 1.7;
     }
 
     /* CARDS 129 SECTION */
@@ -520,13 +703,19 @@ Gemini là một AI và có thể mắc sai sót.
 
     .deck-card {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid #e1edf7;
+      border-radius: 18px;
+      padding: 19px;
+      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .deck-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
     }
 
     .deck-header {
@@ -537,15 +726,17 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .deck-header h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--blue-main);
     }
 
     .badge {
       background: #e8f3fd;
       color: var(--blue-bright);
+      font-family: var(--font-body);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 12px;
@@ -558,7 +749,7 @@ Gemini là một AI và có thể mắc sai sót.
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border-soft);
-      background: var(--bg-sky-soft);
+      background: #f4f8fc;
       aspect-ratio: 4 / 3;
       cursor: zoom-in;
     }
@@ -566,7 +757,7 @@ Gemini là một AI và có thể mắc sai sót.
     .deck-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       transition: transform 0.3s ease;
     }
 
@@ -577,15 +768,16 @@ Gemini là một AI và có thể mắc sai sót.
     .deck-card p {
       font-size: 0.88rem;
       color: var(--blue-text);
+      line-height: 1.7;
     }
 
     /* RULES */
     .curriculum-quote {
-      background: rgba(255, 255, 255, 0.96);
-      border-left: 5px solid var(--blue-bright);
-      border-top: 1px solid var(--border-soft);
-      border-right: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
+      background: #f4f9fe;
+      border-left: 5px solid #287ed0;
+      border-top: 1px solid #dceafa;
+      border-right: 1px solid #dceafa;
+      border-bottom: 1px solid #dceafa;
       border-radius: 16px;
       padding: 18px 22px;
       margin-bottom: 24px;
@@ -596,14 +788,15 @@ Gemini là một AI và có thể mắc sai sót.
       font-size: 0.94rem;
       font-weight: 600;
       color: var(--blue-main);
+      line-height: 1.75;
     }
 
     .rule-poster-card {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-soft);
+      border: 1px solid #e1edf7;
       border-radius: 20px;
       padding: 20px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
     }
 
     .rule-poster-header {
@@ -616,9 +809,10 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .rule-poster-header h3 {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.02rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--blue-main);
     }
 
@@ -630,6 +824,7 @@ Gemini là một AI và có thể mắc sai sót.
       border-radius: 14px;
       border: 1px solid var(--border-soft);
       background: var(--bg-sky-soft);
+      box-shadow: 0 8px 24px rgba(31, 94, 153, 0.07);
       cursor: zoom-in;
     }
 
@@ -650,26 +845,35 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .subject-link {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid #e0ebf5;
+      border-radius: 14px;
       padding: 16px 14px;
       text-align: center;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       font-weight: 700;
       font-size: 0.88rem;
+      letter-spacing: -0.015em;
       color: var(--blue-main);
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 62px;
+      min-height: 68px;
+    }
+
+    .subject-link::before {
+      content: "▶";
+      color: #f47b20;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      margin-right: 8px;
     }
 
     .subject-link:hover {
-      border-color: var(--orange);
-      background: #fff6ed;
+      border-color: #f5a15f;
+      background: #fff8f2;
       color: var(--orange);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(245, 124, 32, 0.16);
@@ -685,10 +889,10 @@ Gemini là một AI và có thể mắc sai sót.
 
     .product-summary {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-soft);
+      border: 1px solid #e1edf7;
       border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -704,8 +908,8 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .price-box {
-      background: var(--bg-sky-soft);
-      border: 1px solid var(--border-soft);
+      background: #f2f8fe;
+      border: 1px solid #deebf7;
       border-radius: 14px;
       padding: 14px 16px;
     }
@@ -720,20 +924,21 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .price-label {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       font-size: 0.86rem;
       font-weight: 800;
       color: var(--blue-main);
     }
 
     .price-tag {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       font-size: 1.45rem;
       font-weight: 900;
       color: var(--orange);
     }
 
     .price-tag small {
+      font-family: var(--font-body);
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--blue-text);
@@ -746,6 +951,7 @@ Gemini là một AI và có thể mắc sai sót.
       border: 1px dashed #9ec8f0;
       border-radius: 10px;
       padding: 8px 12px;
+      line-height: 1.65;
     }
 
     .bulk-note strong {
@@ -753,10 +959,11 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .product-summary h3 {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       color: var(--blue-main);
       font-size: 1.02rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
@@ -772,10 +979,10 @@ Gemini là một AI và có thể mắc sai sót.
 
     .order-form {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-soft);
+      border: 1px solid #e1edf7;
       border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      box-shadow: 0 7px 22px rgba(31, 94, 153, 0.055);
     }
 
     .form-row {
@@ -802,11 +1009,11 @@ Gemini là một AI và có thể mắc sai sót.
     .form-group textarea {
       width: 100%;
       padding: 11px 13px;
-      border: 1px solid #c2dcf5;
+      min-height: 46px;
+      border: 1px solid #d8e6f3;
       border-radius: 10px;
-      font-family: inherit;
       font-size: 0.92rem;
-      color: var(--blue-main);
+      color: #254f78;
       background: #fff;
     }
 
@@ -814,12 +1021,13 @@ Gemini là một AI và có thể mắc sai sót.
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: var(--blue-bright);
+      border-color: #3489d8;
+      box-shadow: 0 0 0 3px rgba(52, 137, 216, 0.1);
     }
 
     .estimate-bar {
-      background: var(--bg-sky-soft);
-      border: 1px solid var(--border-soft);
+      background: #f2f8fe;
+      border: 1px solid #deebf7;
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -832,7 +1040,7 @@ Gemini là một AI và có thể mắc sai sót.
     }
 
     .estimate-bar strong {
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       color: var(--orange);
       font-size: 1.08rem;
       font-weight: 800;
@@ -846,18 +1054,22 @@ Gemini là một AI và có thể mắc sai sót.
 
     .form-status {
       margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #eef8f2;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #166534;
+      color: #187345;
+      line-height: 1.65;
       display: none;
     }
 
     /* FOOTER */
     footer {
-      background: rgba(255, 255, 255, 0.95);
-      border-top: 1px solid var(--border-soft);
+      background: #fff;
+      border-top: 1px solid #e4edf6;
       padding: 28px 0;
-      margin-top: 28px;
+      margin-top: 36px;
       font-size: 0.88rem;
       color: var(--blue-text);
     }
@@ -884,8 +1096,14 @@ Gemini là một AI và có thể mắc sai sót.
 
     .footer-brand strong {
       display: block;
-      font-family: 'Montserrat', sans-serif;
+      font-family: var(--font-heading);
       color: var(--blue-main);
+    }
+
+    .footer-brand span {
+      display: block;
+      font-size: 0.82rem;
+      margin-top: 3px;
     }
 
     .footer-contact {
@@ -905,7 +1123,7 @@ Gemini là một AI và có thể mắc sai sót.
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-sky);
+      background: #eff7ff;
       border: 1px solid var(--border-soft);
       padding: 5px 12px;
       border-radius: 999px;
@@ -913,10 +1131,62 @@ Gemini là một AI và có thể mắc sai sót.
       color: var(--blue-bright);
     }
 
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #dce9f5;
+      border-radius: 12px;
+      background: #fff;
+      color: #155fbd;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .floating-actions {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .float-btn {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-family: var(--font-body);
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(20, 75, 130, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .float-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .float-zalo {
+      background: #0879df;
+      font-size: 0.78rem;
+    }
+
+    .float-top {
+      background: #f47b20;
+      font-size: 1.1rem;
+      border: 0;
+      cursor: pointer;
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
       background: rgba(21, 82, 173, 0.84);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -935,6 +1205,7 @@ Gemini là một AI và có thể mắc sai sót.
       border-radius: 18px;
       padding: 14px;
       position: relative;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
     }
 
     .lightbox-inner img {
@@ -967,7 +1238,77 @@ Gemini là một AI và có thể mắc sai sót.
       cursor: pointer;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(36, 127, 224, 0.35);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 1050px) {
+      .nav-links {
+        gap: 0;
+        font-size: 0.76rem;
+      }
+
+      .nav-links a {
+        padding: 8px 8px;
+      }
+
+      .hero-panel {
+        padding: 40px 34px;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+    }
+
     @media (max-width: 960px) {
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+        margin-left: auto;
+      }
+
+      .nav-wrap {
+        position: relative;
+        min-height: 70px;
+        gap: 12px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid #e4edf6;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 14px 25px rgba(20, 75, 130, 0.1);
+        flex-direction: column;
+        align-items: stretch;
+        z-index: 120;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 11px 13px;
+      }
+
+      .nav-cta {
+        padding: 10px 14px;
+        min-height: 42px;
+        font-size: 0.8rem;
+      }
+
       .hero-grid,
       .order-grid {
         grid-template-columns: 1fr;
@@ -985,7 +1326,6 @@ Gemini là một AI và có thể mắc sai sót.
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .nav-links,
       .corner-leaf {
         display: none;
       }
@@ -995,194 +1335,171 @@ Gemini là một AI và có thể mắc sai sót.
       }
     }
 
-    @media (max-width: 600px) {
-      .panel-box,
+    @media (max-width: 680px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text strong {
+        font-size: 0.82rem;
+      }
+
+      .brand-text span {
+        font-size: 0.7rem;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        padding: 24px 0 14px;
+      }
+
       .hero-panel {
-        padding: 26px 18px;
+        padding: 28px 21px;
+        border-radius: 21px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.6rem);
+      }
+
+      .hero-slogan {
+        font-size: 0.92rem;
+      }
+
+      .hero p {
+        font-size: 0.9rem;
+      }
+
+      .hero-media {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-proof {
+        gap: 7px;
+      }
+
+      .hero-proof span {
+        font-size: 0.7rem;
+      }
+
+      .value-section {
+        padding: 22px 0 10px;
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .value-card {
+        padding: 19px;
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 13px;
+        align-items: start;
+      }
+
+      .value-icon {
+        grid-row: span 2;
+        margin: 0;
+      }
+
+      .value-card h3 {
+        margin: 0 0 4px;
+      }
+
+      .panel-box {
+        padding: 27px 17px;
+        border-radius: 19px;
+      }
+
+      .section-block {
+        padding: 20px 0;
+      }
+
+      .section-head h2 {
+        font-size: 1.55rem;
       }
 
       .cards-grid-top,
+      .cards-grid-bottom,
       .stations-grid,
+      .qr-grid,
       .form-row {
         grid-template-columns: 1fr;
       }
+
+      .deck-card {
+        padding: 15px;
+      }
+
+      .map-showcase-img img,
+      .rule-poster-img img {
+        max-height: 420px;
+      }
+
+      .order-form {
+        padding: 19px;
+      }
+
+      .footer-wrap,
+      .footer-contact,
+      .footer-brand {
+        align-items: flex-start;
+      }
+
+      .footer-brand span {
+        max-width: 260px;
+      }
+
+      .floating-actions {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .float-btn {
+        width: 44px;
+        height: 44px;
+      }
     }
 
-
-    /* ===== NEXTCHOICE PROFESSIONAL UI UPGRADE ===== */
-    :root {
-      --blue-main: #155fbd;
-      --blue-bright: #247fe0;
-      --blue-deep: #104b98;
-      --blue-text: #496987;
-      --orange: #f47b20;
-      --border-soft: #d8e8f7;
-      --shadow-sm: 0 8px 26px rgba(26, 91, 158, .07);
-      --shadow-md: 0 18px 48px rgba(26, 91, 158, .11);
-    }
-
-    body {
-      background: #f5f9fd;
-      color: #173f6d;
-      line-height: 1.7;
-    }
-    .container { max-width: 1200px; padding-left: 24px; padding-right: 24px; }
-    header { background: rgba(255,255,255,.96); border-bottom-color: #e5eef7; }
-    .nav-wrap { min-height: 76px; height: auto; }
-    .brand { flex-shrink: 0; }
-    .brand img { width: 48px; height: 48px; }
-    .brand-text strong { letter-spacing: -.035em; }
-    .nav-links { gap: 2px; font-size: .82rem; }
-    .nav-links a { padding: 9px 11px; white-space: nowrap; }
-    .btn { min-height: 46px; padding: 12px 22px; font-size: .9rem; }
-    .btn-primary { background: linear-gradient(135deg,#ff913d,#f47718); box-shadow: 0 8px 20px rgba(244,123,32,.22); }
-    .btn-primary:hover { box-shadow: 0 12px 24px rgba(244,123,32,.28); }
-    .btn-outline { border-color: #c9def2; }
-
-    .hero { padding: 48px 0 28px; }
-    .hero-panel {
-      position: relative;
-      overflow: hidden;
-      padding: 52px 48px;
-      border: 1px solid #e0edf8;
-      border-radius: 28px;
-      background: linear-gradient(135deg,#fff 0%,#f6fbff 100%);
-      box-shadow: 0 20px 55px rgba(31,94,153,.09);
-    }
-    .hero-panel::before {
-      content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%;
-      right: -170px; top: -190px; background: rgba(45,137,225,.055); pointer-events: none;
-    }
-    .hero-grid { position: relative; z-index: 1; grid-template-columns: .95fr 1.05fr; gap: 48px; }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;
-      color: #2476c9; background: #edf6ff; border: 1px solid #d9eafa;
-      border-radius: 999px; padding: 7px 13px; font-size: .75rem; font-weight: 800;
-      letter-spacing: .075em; text-transform: uppercase;
-    }
-    .hero-eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:#f47b20; }
-    .hero h1 { font-size: clamp(2.15rem,4vw,3.15rem); line-height: 1.12; letter-spacing: -.055em; margin-bottom: 14px; }
-    .hero-slogan { font-family: 'Be Vietnam Pro',sans-serif; font-size: 1.02rem; line-height: 1.6; font-weight: 800; color: #ed781e; margin-bottom: 15px; }
-    .hero p { color: #526f8e; font-size: .96rem; line-height: 1.85; margin-bottom: 22px; }
-    .hero-media { padding: 10px; border: 1px solid #e0ebf6; border-radius: 20px; box-shadow: 0 16px 36px rgba(31,94,153,.12); }
-    .hero-media img { width:100%; aspect-ratio: 1.34 / 1; object-fit: cover; }
-    .hero-proof { display:flex; flex-wrap:wrap; gap:9px; margin: 0 0 24px; }
-    .hero-proof span { display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border-radius:9px; background:#f0f7fe; color:#28649f; font-size:.77rem; font-weight:700; }
-    .hero-proof span::before { content:"✓"; color:#159a8c; font-weight:900; }
-
-    .value-section { padding: 34px 0 20px; }
-    .value-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .value-card { background:#fff; border:1px solid #e1edf7; border-radius:18px; padding:24px 22px; box-shadow:var(--shadow-sm); transition:transform .22s ease,box-shadow .22s ease; }
-    .value-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
-    .value-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:#edf6ff; color:#1d73ce; font-size:1.3rem; margin-bottom:15px; }
-    .value-card:nth-child(2) .value-icon { background:#eaf8f5; color:#159a8c; }
-    .value-card:nth-child(3) .value-icon { background:#fff3e9; color:#ed781e; }
-    .value-card h3 { color:#185da9; font-family:'Montserrat',sans-serif; font-size:.98rem; margin-bottom:7px; }
-    .value-card p { color:#617b96; font-size:.87rem; line-height:1.75; }
-
-    .section-block { padding: 34px 0; }
-    .panel-box {
-      padding: 42px 38px;
-      background-color: #ffffff;
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 251, 255, 0.84)), url('nenbando.jpg');
-      background-size: cover;
-      background-position: center;
-      border-color: #e2edf7;
-      border-radius: 24px;
-      box-shadow: 0 10px 34px rgba(31, 94, 153, .055);
-    }
-    .section-head { margin-bottom:30px; }
-    .section-pill { color:#2476c9; background:#f0f7fe; border-color:#dfecf8; box-shadow:none; font-family:'Be Vietnam Pro',sans-serif; font-size:.72rem; }
-    .section-head h2 { color:#174f91; letter-spacing:-.035em; }
-    .section-head p { color:#637d98; line-height:1.8; }
-    .stations-grid { gap:14px; }
-    .station-card,.deck-card,.rule-poster-card,.product-summary,.order-form { border-color:#e1edf7; box-shadow:0 7px 22px rgba(31,94,153,.055); }
-    .station-card { border-radius:16px; padding:21px; transition:transform .2s ease,box-shadow .2s ease; }
-    .station-card:hover,.deck-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
-    .deck-card { border-radius:18px; padding:19px; transition:transform .2s ease,box-shadow .2s ease; }
-    .deck-header h3,.rule-poster-header h3,.product-summary h3 { letter-spacing:-.02em; }
-    .deck-img-wrap { aspect-ratio: 4 / 3; background:#f4f8fc; }
-    .deck-img-wrap img { object-fit:contain; }
-    .map-showcase-img,.rule-poster-img { box-shadow:0 8px 24px rgba(31,94,153,.07); }
-    .curriculum-quote { background:#f4f9fe; border-color:#dceafa; border-left-color:#287ed0; }
-    .subject-link { border-color:#e0ebf5; border-radius:14px; min-height:68px; background:#fff; }
-    .subject-link::before { content:"▶"; color:#f47b20; font-size:.7rem; margin-right:8px; }
-    .subject-link:hover { border-color:#f5a15f; background:#fff8f2; }
-    .price-box,.estimate-bar { background:#f2f8fe; border-color:#deebf7; }
-    .order-form { padding:28px; }
-    .form-group input,.form-group select,.form-group textarea { border-color:#d8e6f3; color:#254f78; min-height:46px; }
-    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:#3489d8; box-shadow:0 0 0 3px rgba(52,137,216,.1); }
-    .form-status { padding:12px 14px; border-radius:10px; background:#eef8f2; color:#187345; line-height:1.65; }
-    footer { margin-top:36px; background:#fff; border-top-color:#e4edf6; }
-    .footer-brand span { display:block; font-size:.82rem; margin-top:3px; }
-    .zalo-badge { background:#eff7ff; }
-
-    .menu-toggle { display:none; width:42px; height:42px; border:1px solid #dce9f5; border-radius:12px; background:#fff; color:#155fbd; font-size:1.35rem; cursor:pointer; }
-    .floating-actions { position:fixed; right:20px; bottom:20px; z-index:150; display:flex; flex-direction:column; gap:10px; }
-    .float-btn { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; color:#fff; font-weight:800; box-shadow:0 8px 22px rgba(20,75,130,.2); transition:transform .2s ease; }
-    .float-btn:hover { transform:translateY(-3px); }
-    .float-zalo { background:#0879df; font-size:.78rem; }
-    .float-top { background:#f47b20; font-size:1.1rem; border:0; cursor:pointer; }
-    .lightbox { backdrop-filter:blur(5px); }
-    .lightbox-inner { box-shadow:0 24px 70px rgba(0,0,0,.22); }
-    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid rgba(36,127,224,.35); outline-offset:3px; }
-
-    @media (max-width: 1050px) {
-      .nav-links { gap:0; font-size:.75rem; }
-      .nav-links a { padding:8px 8px; }
-      .hero-panel { padding:40px 34px; }
-      .hero-grid { gap:30px; }
-    }
-    @media (max-width: 960px) {
-      .menu-toggle { display:inline-grid; place-items:center; margin-left:auto; }
-      .nav-wrap { position:relative; min-height:70px; gap:12px; }
-      .nav-links { display:none; position:absolute; top:calc(100% + 1px); left:0; right:0; padding:12px; background:#fff; border:1px solid #e4edf6; border-radius:0 0 16px 16px; box-shadow:0 14px 25px rgba(20,75,130,.1); flex-direction:column; align-items:stretch; z-index:120; }
-      .nav-links.is-open { display:flex; }
-      .nav-links a { padding:11px 13px; }
-      .nav-cta { padding:10px 14px; min-height:42px; font-size:.8rem; }
-      .hero-grid { grid-template-columns:1fr 1fr; }
-    }
-    @media (max-width: 680px) {
-      .container { padding-left:16px; padding-right:16px; }
-      .brand { gap:8px; }
-      .brand img { width:40px; height:40px; }
-      .brand-text strong { font-size:.82rem; }
-      .brand-text span { font-size:.7rem; }
-      .nav-cta { display:none; }
-      .hero { padding:24px 0 14px; }
-      .hero-panel { padding:28px 21px; border-radius:21px; }
-      .hero-grid { grid-template-columns:1fr; gap:24px; }
-      .hero h1 { font-size:clamp(2rem,9vw,2.6rem); }
-      .hero-slogan { font-size:.92rem; }
-      .hero p { font-size:.9rem; }
-      .hero-media { max-width:560px; margin:0 auto; }
-      .hero-actions { display:grid; grid-template-columns:1fr; }
-      .hero-actions .btn { width:100%; }
-      .hero-proof { gap:7px; }
-      .hero-proof span { font-size:.7rem; }
-      .value-section { padding:22px 0 10px; }
-      .value-grid { grid-template-columns:1fr; gap:12px; }
-      .value-card { padding:19px; display:grid; grid-template-columns:44px 1fr; column-gap:13px; align-items:start; }
-      .value-icon { grid-row:span 2; margin:0; }
-      .value-card h3 { margin:0 0 4px; }
-      .panel-box { padding:27px 17px; border-radius:19px; }
-      .section-block { padding:20px 0; }
-      .section-head h2 { font-size:1.55rem; }
-      .cards-grid-top,.cards-grid-bottom,.stations-grid,.qr-grid,.form-row { grid-template-columns:1fr; }
-      .deck-card { padding:15px; }
-      .map-showcase-img img,.rule-poster-img img { max-height:420px; }
-      .order-form { padding:19px; }
-      .footer-wrap { align-items:flex-start; }
-      .footer-contact { align-items:flex-start; }
-      .footer-brand { align-items:flex-start; }
-      .footer-brand span { max-width:260px; }
-      .floating-actions { right:12px; bottom:12px; }
-      .float-btn { width:44px; height:44px; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
     }
-
   </style>
 </head>
 <body>
@@ -1608,8 +1925,6 @@ Gemini là một AI và có thể mắc sai sót.
     const orderForm = document.getElementById('orderForm');
     const formStatus = document.getElementById('formStatus');
 
-    // Biểu mẫu tạo email đăng ký để người dùng chủ động kiểm tra và gửi.
-    // Muốn lưu đơn tự động vào Google Sheets/CRM, cần cấu hình thêm endpoint phía máy chủ.
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!orderForm.reportValidity()) return;
@@ -1636,7 +1951,6 @@ Gemini là một AI và có thể mắc sai sót.
       window.location.href = 'mailto:nextchoicecard@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
 
-    // Menu điều hướng dành cho màn hình nhỏ.
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
     menuToggle.addEventListener('click', () => {
