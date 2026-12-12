@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextChoice Card – Giải mã lựa chọn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Tông nền chủ đạo xanh mây trời nhạt lấy cảm hứng từ HỘP TO ÂM DƯƠNG.png */
+      --bg-sky: #eef6fc;
+      --bg-cloud: #f7fbfe;
+      --bg-band-soft: #e2eff9;
+      --bg-band-warm: #f2f7fb;
+      --bg-card: #ffffff;
+
+      /* Màu chữ xanh navy chủ đạo */
+      --navy: #14365d;
+      --navy-deep: #0d2440;
+      --navy-soft: #294c75;
+
+      /* Điểm nhấn trang trí hài hòa */
+      --orange: #e87722;
+      --orange-hover: #cf6312;
+      --leaf-green: #4f7d58;
+      --leaf-soft: #dcecd9;
+      --border-sky: #cfe2f2;
+
+      --shadow-sm: 0 6px 20px rgba(20, 54, 93, 0.06);
+      --shadow-md: 0 14px 34px rgba(20, 54, 93, 0.1);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--bg-sky);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 34%),
+        radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 32%),
+        linear-gradient(180deg, #e7f3fc 0%, #f4f9fd 45%, #eaf4fc 100%);
+      color: var(--navy);
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Họa tiết lá cây trang trí các góc bằng SVG inline (không phụ thuộc file ảnh ngoài) */
+    .corner-leaf {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.78;
+    }
+
+    .corner-leaf--tl {
+      top: 68px;
+      left: -10px;
+      width: 140px;
+      height: 180px;
+    }
+
+    .corner-leaf--tr {
+      top: 72px;
+      right: -12px;
+      width: 145px;
+      height: 185px;
+      transform: scaleX(-1);
+    }
+
+    .corner-leaf--bl {
+      bottom: 12px;
+      left: -8px;
+      width: 125px;
+      height: 140px;
+    }
+
+    .corner-leaf--br {
+      bottom: 12px;
+      right: -8px;
+      width: 125px;
+      height: 140px;
+      transform: scaleX(-1);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 251, 254, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-sky);
+      box-shadow: 0 4px 18px rgba(20, 54, 93, 0.05);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 14px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(20, 54, 93, 0.14);
+      background: #ffffff;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: var(--navy-soft);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .nav-links a {
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      color: var(--navy);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(232, 119, 34, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy-deep);
+      border: 1.5px solid var(--border-sky);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-band-soft);
+      border-color: var(--navy);
+    }
+
+    /* KHOANG MÀU PHÂN TẦNG KIỂU MẪU ẢNH 1 */
+    .band {
+      padding: 44px 0;
+    }
+
+    .band-box {
+      border-radius: var(--radius-xl);
+      padding: 40px 32px;
+      border: 1px solid var(--border-sky);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .band-box--cloud {
+      background: rgba(255, 255, 255, 0.84);
+    }
+
+    .band-box--sky-soft {
+      background: linear-gradient(135deg, #e5f1fa 0%, #f3f9fd 100%);
+    }
+
+    .band-box--mist {
+      background: linear-gradient(135deg, #eef6fc 0%, #e1eff9 100%);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(229, 242, 252, 0.92) 100%);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-leaf-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--leaf-soft);
+      color: var(--navy-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3rem);
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.16;
+      margin-bottom: 14px;
+    }
+
+    .hero-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-media {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-sky);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    /* TIÊU ĐỀ KHOANG */
+    .section-head {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 30px;
+    }
+
+    .section-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--border-sky);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    /* KHOANG BẢN ĐỒ 3 TRẠM */
+    .map-showcase-img {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-sky);
+      background: #ffffff;
+      margin-bottom: 22px;
+      cursor: zoom-in;
+    }
+
+    .map-showcase-img img {
+      width: 100%;
+      max-height: 490px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .station-card {
+      background: #ffffff;
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      color: var(--navy);
+    }
+
+    .station-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .station-card p {
+      font-size: 0.87rem;
+      color: var(--navy);
+    }
+
+    /* KHOANG 125 THẺ */
+    .cards-grid-top {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .cards-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .deck-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--navy);
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deck-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .badge {
+      background: var(--bg-band-soft);
+      color: var(--navy-deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .deck-img-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-sky);
+      background: var(--bg-cloud);
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+
+    .deck-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .deck-card:hover .deck-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .deck-card p {
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    /* KHOANG HƯỚNG DẪN 4 BƯỚC */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-box {
+      background: #ffffff;
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      color: var(--navy);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-band-soft);
+      border: 1.5px solid var(--navy);
+      color: var(--navy-deep);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .step-box h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.87rem;
+      color: var(--navy);
+    }
+
+    /* KHOANG 10 VIDEO TIKTOK / QR */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .subject-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border-sky);
+      border-radius: var(--radius-md);
+      padding: 13px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy-deep);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subject-btn:hover,
+    .subject-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .qr-preview-box {
+      background: #ffffff;
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--navy);
+    }
+
+    .qr-preview-box h4 {
+      color: var(--navy-deep);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .qr-preview-box p {
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .tiktok-status {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--orange);
+      background: #fff4ea;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ai-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    /* KHOANG ĐĂNG KÝ & ĐẶT MUA */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .product-summary {
+      background: #ffffff;
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--navy);
+    }
+
+    .product-summary img {
+      border-radius: var(--radius-md);
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 1px solid var(--border-sky);
+    }
+
+    .product-summary h3 {
+      color: var(--navy-deep);
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .product-summary ul {
+      padding-left: 18px;
+      color: var(--navy);
+      font-size: 0.9rem;
+    }
+
+    .product-summary li {
+      margin-bottom: 5px;
+    }
+
+    .order-form {
+      background: #ffffff;
+      border: 1px solid var(--border-sky);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: var(--navy);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border-sky);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--navy-deep);
+      background: var(--bg-cloud);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #ffffff;
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      background: var(--leaf-soft);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--border-sky);
+      padding: 26px 0;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-top: 20px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--border-sky);
+      background: #ffffff;
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: var(--navy-deep);
+    }
+
+    /* LIGHTBOX MODAL */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 36, 64, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      color: var(--navy-deep);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--bg-cloud);
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy-deep);
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stations-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cards-grid-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .qr-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-card,
+      .band-box {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid-top,
+      .stations-grid,
+      .steps-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .qr-preview-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .corner-leaf {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Họa tiết lá cây trang trí các góc bằng SVG inline -->
+  <svg class="corner-leaf corner-leaf--tl" viewBox="0 0 160 200" fill="none" aria-hidden="true">
+    <path d="M12 185C24 125 62 66 136 22" stroke="#4f7d58" stroke-width="3" stroke-linecap="round"/>
+    <path d="M52 108C26 98 16 74 28 54C52 60 66 84 52 108Z" fill="#a8cfa8"/>
+    <path d="M78 72C62 46 72 20 98 16C112 38 104 62 78 72Z" fill="#82b386"/>
+    <path d="M40 142C16 144 6 164 16 182C36 178 48 160 40 142Z" fill="#bddcbc"/>
+    <path d="M98 54C112 36 138 34 150 48C136 64 114 66 98 54Z" fill="#9bc59e"/>
+  </svg>
+
+  <svg class="corner-leaf corner-leaf--tr" viewBox="0 0 160 200" fill="none" aria-hidden="true">
+    <path d="M12 185C24 125 62 66 136 22" stroke="#4f7d58" stroke-width="3" stroke-linecap="round"/>
+    <path d="M52 108C26 98 16 74 28 54C52 60 66 84 52 108Z" fill="#a8cfa8"/>
+    <path d="M78 72C62 46 72 20 98 16C112 38 104 62 78 72Z" fill="#82b386"/>
+    <path d="M40 142C16 144 6 164 16 182C36 178 48 160 40 142Z" fill="#bddcbc"/>
+  </svg>
+
+  <svg class="corner-leaf corner-leaf--bl" viewBox="0 0 140 150" fill="none" aria-hidden="true">
+    <path d="M10 135C28 92 64 56 120 26" stroke="#4f7d58" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M48 84C28 76 22 56 34 42C52 48 60 66 48 84Z" fill="#a8cfa8"/>
+    <path d="M76 56C64 36 74 18 94 16C104 32 96 50 76 56Z" fill="#82b386"/>
+  </svg>
+
+  <svg class="corner-leaf corner-leaf--br" viewBox="0 0 140 150" fill="none" aria-hidden="true">
+    <path d="M10 135C28 92 64 56 120 26" stroke="#4f7d58" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M48 84C28 76 22 56 34 42C52 48 60 66 48 84Z" fill="#a8cfa8"/>
+    <path d="M76 56C64 36 74 18 94 16C104 32 96 50 76 56Z" fill="#82b386"/>
+  </svg>
+
+  <!-- THANH ĐIỀU HƯỚNG -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <img src="logoncc.jpg" alt="Logo NextChoice Card" data-fallback-title="NCC" data-fallback-sub="Logo" />
+        <div class="brand-text">
+          <strong>NEXTCHOICE CARD</strong>
+          <span>Giải mã lựa chọn</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#top">Trang chủ</a>
+        <a href="#ban-do">Bản đồ 3 Trạm</a>
+        <a href="#bo-the">Khám phá 125 thẻ</a>
+        <a href="#huong-dan">Hướng dẫn</a>
+        <a href="#video-qr">Video TikTok</a>
+      </nav>
+
+      <a href="#dat-mua" class="btn btn-primary">Đăng ký ngay</a>
+    </div>
+  </header>
+
+  <!-- KHỐI 1: HERO (Đã bỏ dòng "CÔNG CỤ ĐỊNH HƯỚNG NGHỀ NGHIỆP TRỰC QUAN CHO HỌC SINH LỚP 9 – 12") -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-leaf-tag">
+              <span>🌿</span>
+              <span>Chương trình GDPT 2018 • 125 Thẻ &amp; Bản đồ 3 Trạm</span>
+            </div>
+            <h1>NextChoice Card — Giải mã lựa chọn</h1>
+            <div class="hero-slogan">Khám phá bản thân – Chọn đúng hướng – Vững bước tương lai</div>
+            <p>
+              Bộ học liệu tương tác gồm <strong>125 thẻ bài</strong> và <strong>Bản đồ 3 Trạm</strong> giúp học sinh tự ghép môn học lựa chọn, tra cứu tổ hợp xét tuyển, đối chiếu ngành nghề và kiểm chứng năng lực bản thân theo Chương trình GDPT 2018.
+            </p>
+            <div class="hero-actions">
+              <a href="#bo-the" class="btn btn-primary">Khám phá bộ thẻ</a>
+              <a href="#dat-mua" class="btn btn-outline">Đăng ký trải nghiệm</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="bohopvabando.jpg" alt="Trọn bộ hộp đựng, các hộp thẻ, bản đồ A3 và tờ giới thiệu NextChoice Card" data-fallback-title="NextChoice Card" data-fallback-sub="Hộp sản phẩm • Bản đồ A3 • Tờ giới thiệu" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 2: BẢN ĐỒ HÀNH TRÌNH 3 TRẠM -->
+  <section id="ban-do" class="band">
+    <div class="container">
+      <div class="band-box band-box--cloud">
+        <div class="section-head">
+          <span class="section-pill">Bản đồ hành trình 3 Trạm (Khổ A3 gập 4)</span>
+          <h2>Bản đồ Hành trình 3 Trạm định hướng</h2>
+          <p>Thiết kế 2 mặt tiện lợi, kết nối trực quan 4 lớp dữ liệu từ môn học đến năng lực bản thân trên một lộ trình thống nhất.</p>
+        </div>
+
+        <div class="map-showcase-img" onclick="openLightbox('bando3tram.jpg', 'Bản đồ kết nối 3 Trạm định hướng nghề nghiệp NextChoice Card')">
+          <img src="bando3tram.jpg" alt="Bản đồ kết nối 3 Trạm định hướng nghề nghiệp NextChoice Card" data-fallback-title="Bản đồ 3 Trạm (A3 Gập 4)" data-fallback-sub="Trạm 1: Môn & Tổ hợp • Trạm 2: Ngành nghề • Trạm 3: Năng lực" />
+        </div>
+
+        <div class="stations-grid">
+          <div class="station-card">
+            <h3>Trạm 1: Môn học &amp; Tổ hợp</h3>
+            <p>Xác định môn học lựa chọn theo GDPT 2018 và ghép thành 03 tổ hợp xét tuyển phù hợp.</p>
+          </div>
+          <div class="station-card">
+            <h3>Trạm 2: Ngã rẽ Ngành nghề</h3>
+            <p>Đặt 02 nhánh ngành nghề quan tâm lên bản đồ và đối chiếu mã tổ hợp xét tuyển thực tế.</p>
+          </div>
+          <div class="station-card">
+            <h3>Trạm 3: Năng lực bản thân</h3>
+            <p>Soi chiếu các thẻ năng lực hiện có với biểu hiện thực tế và yêu cầu của nhóm ngành đã chọn.</p>
+          </div>
+          <div class="station-card">
+            <h3>Ô Chốt: Quyết định lộ trình</h3>
+            <p>Tổng hợp kết quả qua 3 Trạm để tự đánh giá mức độ phù hợp và quyết định Chốt hoặc Điều chỉnh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 3: HỆ THỐNG 125 THẺ -->
+  <section id="bo-the" class="band">
+    <div class="container">
+      <div class="band-box band-box--sky-soft">
+        <div class="section-head">
+          <span class="section-pill">Khám phá hệ thống 125 thẻ bài</span>
+          <h2>Trọn bộ 125 Thẻ bài phân loại chuyên biệt</h2>
+          <p>Bấm vào từng ảnh để phóng to xem chi tiết thiết kế thẻ. Bao gồm các thẻ trống để học sinh tự cập nhật tổ hợp và ngành học mới.</p>
+        </div>
+
+        <div class="cards-grid-top">
+          <article class="deck-card">
+            <div class="deck-header">
+              <h3>10 Thẻ Môn học (Mặt nội dung)</h3>
+              <span class="badge">10 thẻ</span>
+            </div>
+            <div class="deck-img-wrap" onclick="openLightbox('themonhocnoidung.jpg', '10 Thẻ Môn học lựa chọn – Mặt nội dung')">
+              <img src="themonhocnoidung.jpg" alt="10 Thẻ Môn học mặt nội dung" data-fallback-title="10 Thẻ Môn học" data-fallback-sub="Mặt nội dung & nhóm lĩnh vực liên quan" />
+            </div>
+            <p>Tóm tắt bản sắc từng môn học lựa chọn (Vật lí, Hóa học, Sinh học, Tin học, Công nghệ, Lịch sử, Địa lí, GDKT&amp;PL, Ngoại ngữ) và nhóm lĩnh vực liên quan.</p>
+          </article>
+
+          <article class="deck-card">
+            <div class="deck-header">
+              <h3>10 Thẻ Môn học (Mặt trước có mã QR)</h3>
+              <span class="badge">Tích hợp video ~40s</span>
+            </div>
+            <div class="deck-img-wrap" onclick="openLightbox('themonhocqr.jpg', '10 Thẻ Môn học – Mặt trước tích hợp mã QR video')">
+              <img src="themonhocqr.jpg" alt="10 Thẻ Môn học mặt trước có mã QR" data-fallback-title="10 Thẻ Môn học (QR)" data-fallback-sub="Mặt trước tích hợp mã QR video ~40s" />
+            </div>
+            <p>Mỗi thẻ tích hợp mã QR dẫn tới video ngắn (~40 giây) giúp học sinh nhanh chóng nắm bắt đặc trưng môn học và gợi ý ngành nghề gắn với môn đó.</p>
+          </article>
+        </div>
+
+        <div class="cards-grid-bottom">
+          <article class="deck-card">
+            <div class="deck-header">
+              <h3>39 Thẻ Tổ hợp môn</h3>
+              <span class="badge">31 chuẩn + 8 trống</span>
+            </div>
+            <div class="deck-img-wrap" onclick="openLightbox('thetohopmon.jpg', '39 Thẻ Tổ hợp môn xét tuyển')">
+              <img src="thetohopmon.jpg" alt="39 Thẻ Tổ hợp môn" data-fallback-title="39 Thẻ Tổ hợp môn" data-fallback-sub="31 thẻ chuẩn + 08 thẻ trống cập nhật" />
+            </div>
+            <p>Hệ thống hóa các tổ hợp xét tuyển phổ biến (khối A, B, C, D, X...) cùng 08 thẻ trống để tự bổ sung theo đề án tuyển sinh từng năm.</p>
+          </article>
+
+          <article class="deck-card">
+            <div class="deck-header">
+              <h3>44 Thẻ Ngành nghề</h3>
+              <span class="badge">36 ngành + 8 trống</span>
+            </div>
+            <div class="deck-img-wrap" onclick="openLightbox('thenganhnghe.jpg', '44 Thẻ Ngành nghề đa lĩnh vực')">
+              <img src="thenganhnghe.jpg" alt="44 Thẻ Ngành nghề" data-fallback-title="44 Thẻ Ngành nghề" data-fallback-sub="36 ngành nghề + 08 thẻ trống mở rộng" />
+            </div>
+            <p>Cung cấp thông tin đặc trưng công việc, tố chất phù hợp và tổ hợp xét tuyển tham khảo cho 36 ngành nghề tiêu biểu kèm 08 thẻ trống mở rộng.</p>
+          </article>
+
+          <article class="deck-card">
+            <div class="deck-header">
+              <h3>32 Thẻ Năng lực bản thân</h3>
+              <span class="badge">24 năng lực + 8 trống</span>
+            </div>
+            <div class="deck-img-wrap" onclick="openLightbox('thenangluc.jpg', '32 Thẻ Năng lực bản thân')">
+              <img src="thenangluc.jpg" alt="32 Thẻ Năng lực bản thân" data-fallback-title="32 Thẻ Năng lực" data-fallback-sub="24 năng lực thực tế + 08 thẻ trống" />
+            </div>
+            <p>Mô tả cụ thể biểu hiện thực tế của 24 năng lực cốt lõi (tư duy logic, giao tiếp, tỉ mỉ, bền bỉ, thực hành...) giúp học sinh tự đối chiếu khách quan.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 4: HƯỚNG DẪN 4 BƯỚC -->
+  <section id="huong-dan" class="band">
+    <div class="container">
+      <div class="band-box band-box--cloud">
+        <div class="section-head">
+          <span class="section-pill">Hướng dẫn trải nghiệm 4 bước</span>
+          <h2>4 Bước chinh phục lộ trình tương lai</h2>
+          <p>Có thể trải nghiệm cá nhân hoặc theo nhóm 2–4 học sinh trong tiết Hoạt động trải nghiệm – Hướng nghiệp.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <h3>Bước 1: Chọn môn học lựa chọn</h3>
+            <p>Xem thẻ môn học và quét mã QR để chọn nhóm môn học phù hợp với sở thích và định hướng.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <h3>Bước 2: Đối chiếu tổ hợp xét tuyển</h3>
+            <p>Ghép các môn đã chọn để tìm ra 03 thẻ tổ hợp môn tương ứng tại Trạm 1 trên bản đồ.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <h3>Bước 3: Chọn hướng đi ngành nghề</h3>
+            <p>Khám phá thẻ ngành nghề tại Trạm 2, chọn 02 nhánh ngành mục tiêu và kiểm tra tổ hợp xét tuyển.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">4</div>
+            <h3>Bước 4: Kiểm chứng năng lực &amp; Chốt</h3>
+            <p>Đối chiếu thẻ năng lực bản thân tại Trạm 3 để tự quyết định Chốt lộ trình hoặc tiếp tục điều chỉnh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 5: THƯ VIỆN 10 VIDEO MÔN HỌC (CHỜ CẬP NHẬT LINK TIKTOK) -->
+  <section id="video-qr" class="band">
+    <div class="container">
+      <div class="band-box band-box--mist">
+        <div class="section-head">
+          <span class="section-pill">Video AI từng môn trên TikTok &amp; Mã QR</span>
+          <h2>10 Video giới thiệu Môn học</h2>
+          <p>Chọn từng môn học để xem tóm tắt nội dung. Chỗ gắn link TikTok của từng môn đã sẵn sàng để cập nhật khi bạn gửi link.</p>
+        </div>
+
+        <!-- Khai báo sẵn chỗ chờ link TikTok (tiktokUrl: "") cho từng môn -->
+        <div class="qr-grid" id="subjectList">
+          <button type="button" class="subject-btn active" data-title="Vật lí" data-desc="Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa." data-tiktok="">Vật lí</button>
+          <button type="button" class="subject-btn" data-title="Hóa học" data-desc="Nghiên cứu chất và sự biến đổi chất; nền tảng cho Y – Dược, Công nghệ thực phẩm, Môi trường và Vật liệu mới." data-tiktok="">Hóa học</button>
+          <button type="button" class="subject-btn" data-title="Sinh học" data-desc="Khám phá thế giới sống và cơ thể người; gắn với Y khoa, Điều dưỡng, Công nghệ sinh học và Nông – Lâm nghiệp." data-tiktok="">Sinh học</button>
+          <button type="button" class="subject-btn" data-title="Tin học" data-desc="Phát triển tư duy thuật toán, lập trình và dữ liệu; mở rộng cơ hội vào Công nghệ thông tin, Trí tuệ nhân tạo." data-tiktok="">Tin học</button>
+          <button type="button" class="subject-btn" data-title="Công nghệ (Định hướng Công nghiệp)" data-desc="Tư duy thiết kế kỹ thuật, cơ khí, điện – điện tử và sản xuất công nghiệp hiện đại." data-tiktok="">Công nghệ (CN)</button>
+          <button type="button" class="subject-btn" data-title="Công nghệ (Định hướng Nông nghiệp)" data-desc="Ứng dụng khoa học kỹ thuật vào trồng trọt, chăn nuôi, lâm – thủy sản và nông nghiệp công nghệ cao." data-tiktok="">Công nghệ (NN)</button>
+          <button type="button" class="subject-btn" data-title="Lịch sử" data-desc="Hiểu tiến trình lịch sử, rèn tư duy phản biện; phù hợp Truyền thông – Báo chí, Luật, Du lịch, Sư phạm." data-tiktok="">Lịch sử</button>
+          <button type="button" class="subject-btn" data-title="Địa lí" data-desc="Phân tích không gian tự nhiên và kinh tế – xã hội; gắn với Logistics, Quản trị du lịch, Quy hoạch, Kinh tế." data-tiktok="">Địa lí</button>
+          <button type="button" class="subject-btn" data-title="Giáo dục Kinh tế &amp; Pháp luật" data-desc="Trang bị kiến thức tài chính, kinh doanh và pháp luật; nền tảng cho Kinh tế, Quản trị, Tài chính – Ngân hàng, Luật." data-tiktok="">GD Kinh tế &amp; PL</button>
+          <button type="button" class="subject-btn" data-title="Ngoại ngữ" data-desc="Mở rộng năng lực giao tiếp toàn cầu; hỗ trợ Ngoại thương, Ngôn ngữ, Du lịch quốc tế và học tập bậc đại học." data-tiktok="">Ngoại ngữ</button>
+        </div>
+
+        <div class="qr-preview-box">
+          <div>
+            <h4 id="qrTitle">Môn Vật lí — Video AI giới thiệu nhanh (~40 giây)</h4>
+            <p id="qrDesc">Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa.</p>
+            <span class="tiktok-status" id="tiktokStatus">Đang chờ cập nhật link TikTok cho môn Vật lí</span>
+          </div>
+          <a id="qrLink" href="#video-qr" class="btn btn-primary" onclick="handleTikTokClick(event)">Link TikTok (Chờ cập nhật)</a>
+        </div>
+
+        <p class="ai-note">
+          * Ghi chú minh bạch: Các video ngắn (~40 giây) gắn mã QR trên thẻ môn học có sử dụng công cụ AI hỗ trợ giọng đọc và hình ảnh minh họa; nội dung kịch bản do nhóm học sinh biên soạn bám sát Chương trình GDPT 2018 và được giáo viên hướng dẫn kiểm duyệt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI 6: ĐĂNG KÝ TRẢI NGHIỆM & ĐẶT MUA -->
+  <section id="dat-mua" class="band">
+    <div class="container">
+      <div class="band-box band-box--cloud">
+        <div class="section-head">
+          <span class="section-pill">Đăng ký trải nghiệm &amp; đặt mua</span>
+          <h2>Đăng ký bộ NextChoice Card</h2>
+          <p>Dành cho học sinh, phụ huynh, giáo viên và câu lạc bộ hướng nghiệp tại trường phổ thông.</p>
+        </div>
+
+        <div class="order-grid">
+          <div class="product-summary">
+            <img src="cachopthe.jpg" alt="Trọn bộ hộp đựng và các hộp thẻ phân loại NextChoice Card" data-fallback-title="Các Hộp Thẻ NextChoice Card" data-fallback-sub="Môn học • Tổ hợp • Ngành nghề • Năng lực" />
+            <div>
+              <h3>Bộ học liệu đầy đủ bao gồm:</h3>
+              <ul>
+                <li><strong>125 thẻ bài</strong> chia 4 hộp/túi phân loại (10 Môn học, 39 Tổ hợp, 44 Ngành nghề, 32 Năng lực).</li>
+                <li><strong>01 Bản đồ hành trình 3 Trạm</strong> khổ A3 gập 4 gọn gàng.</li>
+                <li><strong>01 Tờ giới thiệu &amp; hướng dẫn luật chơi</strong> + <strong>01 Bút viết xóa được</strong>.</li>
+                <li><strong>01 Hộp đựng cứng cáp</strong> thuận tiện bảo quản và mang theo khi học nhóm.</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="order-form" id="orderForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Họ và tên *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Nhập họ và tên người đăng ký" required />
+              </div>
+              <div class="form-group">
+                <label for="role">Vai trò *</label>
+                <select id="role" name="role" required>
+                  <option value="Học sinh">Học sinh</option>
+                  <option value="Phụ huynh">Phụ huynh</option>
+                  <option value="Giáo viên">Giáo viên</option>
+                  <option value="CLB / Nhà trường">CLB / Nhà trường</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="school">Trường / Lớp / Đơn vị</label>
+                <input type="text" id="school" name="school" placeholder="Ví dụ: Lớp 10A1 – THPT Trần Quốc Tuấn" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Số điện thoại hoặc Email liên hệ *</label>
+                <input type="text" id="phone" name="phone" placeholder="Nhập SĐT hoặc Email" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="need">Nhu cầu đăng ký</label>
+                <select id="need" name="need">
+                  <option value="Đặt mua bộ sản phẩm">Đặt mua bộ sản phẩm</option>
+                  <option value="Đăng ký trải nghiệm tại lớp / CLB">Đăng ký trải nghiệm tại lớp / CLB</option>
+                  <option value="Nhận tư vấn thêm">Nhận tư vấn thêm</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quantity">Số lượng bộ dự kiến</label>
+                <input type="number" id="quantity" name="quantity" min="1" value="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="note">Ghi chú thêm (nếu có)</label>
+              <textarea id="note" name="note" rows="2" placeholder="Thời gian nhận hoặc yêu cầu hỗ trợ tổ chức trải nghiệm..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Gửi đăng ký</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHÂN TRANG -->
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="logoncc.jpg" alt="Logo NextChoice Card" data-fallback-title="NCC" data-fallback-sub="Logo" />
+        <div>
+          <strong>NextChoice Card – Giải mã lựa chọn</strong>
+          <span>Trường THPT Trần Quốc Tuấn, tỉnh Thái Nguyên</span>
+        </div>
+      </div>
+
+      <div>
+        <span>Liên hệ nhóm dự án: nextchoicecard@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CỬA SỔ PHÓNG TO ẢNH -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" onclick="closeLightbox(event, true)">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Chống lỗi broken image: tạo ảnh minh họa SVG dự phòng gọn nhẹ khi ảnh local chưa có hoặc lỗi tải
+    function buildFallbackDataUri(title, sub) {
+      const safeTitle = String(title || 'NextChoice Card').replace(/[<>&"]/g, '');
+      const safeSub = String(sub || 'Học liệu định hướng').replace(/[<>&"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e3f1fc"/>
+              <stop offset="100%" stop-color="#f5fafe"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="520" rx="24" fill="url(#skyGrad)"/>
+          <circle cx="140" cy="110" r="70" fill="#ffffff" opacity="0.7"/>
+          <circle cx="670" cy="410" r="95" fill="#ffffff" opacity="0.65"/>
+          <rect x="44" y="44" width="712" height="432" rx="18" fill="none" stroke="#b9d6ee" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="400" y="238" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="800" fill="#14365d">${safeTitle}</text>
+          <text x="400" y="284" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#294c75">${safeSub}</text>
+          <text x="400" y="330" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#4f7d58">Đặt tệp .jpg cùng thư mục index.html để hiển thị ảnh thật</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+    }
+
+    document.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('error', function onImgError() {
+        if (this.dataset.fallbackApplied) return;
+        this.dataset.fallbackApplied = 'true';
+        this.src = buildFallbackDataUri(this.dataset.fallbackTitle, this.dataset.fallbackSub);
+      });
+    });
+
+    // Chuyển đổi thông tin 10 môn học & trạng thái chỗ chờ link TikTok
+    const subjectButtons = document.querySelectorAll('.subject-btn');
+    const qrTitle = document.getElementById('qrTitle');
+    const qrDesc = document.getElementById('qrDesc');
+    const qrLink = document.getElementById('qrLink');
+    const tiktokStatus = document.getElementById('tiktokStatus');
+    let currentTikTokUrl = '';
+    let currentSubjectName = 'Vật lí';
+
+    function updateTikTokDisplay(btn) {
+      currentSubjectName = btn.dataset.title;
+      currentTikTokUrl = (btn.dataset.tiktok || '').trim();
+      qrTitle.textContent = `Môn ${currentSubjectName} — Video AI giới thiệu nhanh (~40 giây)`;
+      qrDesc.textContent = btn.dataset.desc;
+
+      if (currentTikTokUrl) {
+        tiktokStatus.textContent = `Đã gắn link TikTok cho môn ${currentSubjectName}`;
+        qrLink.textContent = 'Xem video trên TikTok';
+        qrLink.href = currentTikTokUrl;
+        qrLink.target = '_blank';
+        qrLink.rel = 'noopener noreferrer';
+      } else {
+        tiktokStatus.textContent = `Chờ cập nhật link TikTok cho môn ${currentSubjectName}`;
+        qrLink.textContent = 'Link TikTok (Chờ cập nhật)';
+        qrLink.href = '#video-qr';
+        qrLink.removeAttribute('target');
+      }
+    }
+
+    subjectButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        subjectButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateTikTokDisplay(btn);
+      });
+    });
+
+    function handleTikTokClick(event) {
+      if (!currentTikTokUrl) {
+        event.preventDefault();
+        tiktokStatus.textContent = `Link TikTok môn ${currentSubjectName} đang chờ bạn gửi để cập nhật vào hệ thống.`;
+      }
+    }
+
+    // Phóng to ảnh khi bấm vào
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.dataset.fallbackApplied = '';
+      lightboxImg.dataset.fallbackTitle = caption;
+      lightboxImg.dataset.fallbackSub = 'Xem chi tiết học liệu NextChoice Card';
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(event, force = false) {
+      if (force || event.target === lightbox) {
+        lightbox.classList.remove('open');
+      }
+    }
+
+    // Xử lý gửi form đăng ký
+    const orderForm = document.getElementById('orderForm');
+    const formStatus = document.getElementById('formStatus');
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById('fullName').value.trim();
+      const qtyVal = document.getElementById('quantity').value || '1';
+      formStatus.textContent = `Đã ghi nhận đăng ký của ${nameVal} (${qtyVal} bộ). Nhóm NextChoice Card – THPT Trần Quốc Tuấn sẽ liên hệ sớm nhất.`;
+      formStatus.style.display = 'block';
+      orderForm.reset();
+    });
+  </script>
+</body>
+</html>
