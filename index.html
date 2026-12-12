@@ -283,7 +283,7 @@
     .section-head {
       text-align: center;
       max-width: 780px;
-      margin: 0 auto 36px;
+      margin: 0 auto 32px;
     }
 
     .section-pill {
@@ -455,7 +455,7 @@
       color: var(--blue-text);
     }
 
-    /* STEPS 4 & RULES */
+    /* RULES */
     .curriculum-quote {
       background: rgba(255, 255, 255, 0.96);
       border-left: 5px solid var(--blue-bright);
@@ -472,69 +472,6 @@
       font-size: 0.94rem;
       font-weight: 600;
       color: var(--blue-main);
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-bottom: 26px;
-    }
-
-    .step-box {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .step-num {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #e8f3fd;
-      border: 2px solid var(--blue-bright);
-      color: var(--blue-bright);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      font-size: 0.98rem;
-    }
-
-    .step-box:nth-child(2) .step-num {
-      background: #e6f7f5;
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .step-box:nth-child(3) .step-num {
-      background: #efecfd;
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    .step-box:nth-child(4) .step-num {
-      background: #fff3e8;
-      border-color: var(--orange);
-      color: var(--orange);
-    }
-
-    .step-box h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--blue-main);
-      margin-bottom: 6px;
-    }
-
-    .step-box p {
-      font-size: 0.86rem;
-      color: var(--blue-text);
     }
 
     .rule-poster-card {
@@ -581,79 +518,37 @@
       border-radius: 10px;
     }
 
-    /* VIDEO QR DEMO */
+    /* VIDEO QR LINKS */
     .qr-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
     }
 
-    .subject-btn {
+    .subject-link {
       background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 14px 12px;
+      border-radius: 16px;
+      padding: 16px 14px;
       text-align: center;
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--blue-main);
-      cursor: pointer;
       transition: all 0.2s ease;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
     }
 
-    .subject-btn:hover,
-    .subject-btn.active {
+    .subject-link:hover {
       border-color: var(--orange);
       background: #fff6ed;
       color: var(--orange);
       transform: translateY(-2px);
-    }
-
-    .qr-preview-box {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .qr-preview-box h4 {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--blue-bright);
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .qr-preview-box p {
-      color: var(--blue-text);
-      font-size: 0.9rem;
-    }
-
-    .qr-link-note {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--teal);
-      word-break: break-all;
-    }
-
-    .ai-note {
-      margin-top: 14px;
-      font-size: 0.82rem;
-      color: var(--blue-text);
-      text-align: center;
-      background: rgba(255, 255, 255, 0.78);
-      padding: 8px 14px;
-      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(245, 124, 32, 0.16);
     }
 
     /* ORDER & CONTACT */
@@ -954,8 +849,7 @@
         grid-template-columns: 1fr;
       }
 
-      .stations-grid,
-      .steps-grid {
+      .stations-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -985,14 +879,8 @@
 
       .cards-grid-top,
       .stations-grid,
-      .steps-grid,
       .form-row {
         grid-template-columns: 1fr;
-      }
-
-      .qr-preview-box {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
@@ -1122,12 +1010,12 @@
           <article class="deck-card">
             <div class="deck-header">
               <h3>10 Thẻ Môn học (Mặt trước có mã QR)</h3>
-              <span class="badge">Tích hợp video ~40s</span>
+              <span class="badge">Tích hợp video</span>
             </div>
             <div class="deck-img-wrap" onclick="openLightbox('themonhocqr.jpg', '10 Thẻ Môn học – Mặt trước tích hợp mã QR video')">
               <img src="themonhocqr.jpg" alt="10 Thẻ Môn học mặt trước có mã QR" />
             </div>
-            <p>Mỗi thẻ tích hợp mã QR dẫn tới video ngắn (~40 giây) giúp học sinh nhanh chóng nắm bắt đặc trưng môn học và gợi ý ngành nghề gắn với môn đó.</p>
+            <p>Mỗi thẻ tích hợp mã QR dẫn tới video giúp học sinh nhanh chóng nắm bắt đặc trưng môn học và gợi ý ngành nghề gắn với môn đó.</p>
           </article>
         </div>
 
@@ -1175,36 +1063,12 @@
         <div class="section-head">
           <span class="section-pill">Luật chơi &amp; Hướng dẫn trải nghiệm</span>
           <h2>Luật chơi — Hành trình định hướng tương lai</h2>
-          <p>Phù hợp chơi cá nhân hoặc nhóm nhỏ; giúp học sinh chủ động tra cứu thông tin tuyển sinh và tự kiểm chứng lựa chọn.</p>
         </div>
 
         <div class="curriculum-quote">
           <p>
             Theo Chương trình Giáo dục phổ thông (GDPT) 2018 (ban hành kèm Thông tư 32/2018/TT-BGDĐT), cấp THPT là giai đoạn định hướng nghề nghiệp, gồm các môn học và hoạt động giáo dục bắt buộc, môn học lựa chọn và chuyên đề học tập; đồng thời gắn với định hướng lựa chọn môn thi tốt nghiệp THPT (gồm 2 môn bắt buộc và 2 môn tự chọn).
           </p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-box">
-            <div class="step-num">1</div>
-            <h3>Trạm 1: Ghép môn &amp; Chọn tổ hợp</h3>
-            <p>Xác định 4 môn thi tốt nghiệp THPT (Toán, Ngữ văn + 2 môn lựa chọn, quét QR xem video), sau đó chọn 3 thẻ tổ hợp phù hợp (dùng thẻ trống nếu cần).</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">2</div>
-            <h3>Trạm 2: Ngã rẽ ngành nghề</h3>
-            <p>Từ 3 tổ hợp ở Trạm 1, chọn 2 nhánh ngành nghề yêu thích (#1 và #2), tự tra cứu mã tổ hợp theo trường quan tâm và dùng thẻ trống khi cần.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">3</div>
-            <h3>Trạm 3: Kiểm chứng năng lực</h3>
-            <p>Chọn các thẻ năng lực bản thân đúng với thực lực và đặt vào từng nhánh ngành ở Trạm 2 để tự đối chiếu mức độ tương thích.</p>
-          </div>
-          <div class="step-box">
-            <div class="step-num">4</div>
-            <h3>Đích đến: Ô Chốt Lựa Chọn</h3>
-            <p>Đối chiếu toàn bộ hành trình để quyết định <strong>CHỐT</strong> (khi môn – tổ hợp – ngành – năng lực khớp nhau) hoặc <strong>CHƯA CHỐT / ĐIỀU CHỈNH</strong>.</p>
-          </div>
         </div>
 
         <div class="rule-poster-card">
@@ -1226,34 +1090,21 @@
         <div class="section-head">
           <span class="section-pill">Video AI từng môn trên TikTok &amp; Mã QR</span>
           <h2>10 Video giới thiệu Môn học</h2>
-          <p>Chọn từng môn học bên dưới để xem tóm tắt nội dung và mở video TikTok AI (~40 giây) tương ứng.</p>
+          <p>Ấn vào bộ môn nào sẽ mở thẳng video TikTok về bộ môn đó.</p>
         </div>
 
         <div class="qr-grid" id="subjectList">
-          <button type="button" class="subject-btn active" data-title="Vật lí" data-desc="Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0">Vật lí</button>
-          <button type="button" class="subject-btn" data-title="Hóa học" data-desc="Nghiên cứu chất và sự biến đổi chất; nền tảng cho Y – Dược, Công nghệ thực phẩm, Môi trường và Vật liệu mới." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755760382561554?_r=1&_t=ZS-9CAI4AWSx0w">Hóa học</button>
-          <button type="button" class="subject-btn" data-title="Sinh học" data-desc="Khám phá thế giới sống và cơ thể người; gắn với Y khoa, Điều dưỡng, Công nghệ sinh học và Nông – Lâm nghiệp." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756108698668295?_r=1&_t=ZS-9CAI2jZAs5u">Sinh học</button>
-          <button type="button" class="subject-btn" data-title="Tin học" data-desc="Phát triển tư duy thuật toán, lập trình và dữ liệu; mở rộng cơ hội vào Công nghệ thông tin, Trí tuệ nhân tạo." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756237165890823?_r=1&_t=ZS-9CAI1PiCQLA">Tin học</button>
-          <button type="button" class="subject-btn" data-title="Công nghệ định hướng công nghiệp" data-desc="Tư duy thiết kế kỹ thuật, cơ khí, điện – điện tử và sản xuất công nghiệp hiện đại." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714843936602328328?_r=1&_t=ZS-9CAHxDTzudj">Công nghệ (CN)</button>
-          <button type="button" class="subject-btn" data-title="Công nghệ định hướng nông nghiệp" data-desc="Ứng dụng khoa học kỹ thuật vào trồng trọt, chăn nuôi, lâm – thủy sản và nông nghiệp công nghệ cao." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755323017399560?_r=1&_t=ZS-9CAI6OrbwIS">Công nghệ (NN)</button>
-          <button type="button" class="subject-btn" data-title="Lịch sử" data-desc="Hiểu tiến trình lịch sử, rèn tư duy phản biện; phù hợp Truyền thông – Báo chí, Luật, Du lịch, Sư phạm." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755198417227014?_r=1&_t=ZS-9CAI5m8FgGu">Lịch sử</button>
-          <button type="button" class="subject-btn" data-title="Địa lí" data-desc="Phân tích không gian tự nhiên và kinh tế – xã hội; gắn với Logistics, Quản trị du lịch, Quy hoạch, Kinh tế." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756507270647058?_r=1&_t=ZS-9CAI0GaWdg0">Địa lí</button>
-          <button type="button" class="subject-btn" data-title="Giáo dục kinh tế và pháp luật" data-desc="Trang bị kiến thức tài chính, kinh doanh và pháp luật; nền tảng cho Kinh tế, Quản trị, Tài chính – Ngân hàng, Luật." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755493750639880?_r=1&_t=ZS-9CAI3Nc4c1H">GD Kinh tế &amp; PL</button>
-          <button type="button" class="subject-btn" data-title="Ngoại ngữ" data-desc="Mở rộng năng lực giao tiếp toàn cầu; hỗ trợ Ngoại thương, Ngôn ngữ, Du lịch quốc tế và học tập bậc đại học." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755918470286610?_r=1&_t=ZS-9CAI30qkOwB">Ngoại ngữ</button>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0" target="_blank" rel="noopener noreferrer">Vật lí</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714755760382561554?_r=1&_t=ZS-9CAI4AWSx0w" target="_blank" rel="noopener noreferrer">Hóa học</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714756108698668295?_r=1&_t=ZS-9CAI2jZAs5u" target="_blank" rel="noopener noreferrer">Sinh học</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714756237165890823?_r=1&_t=ZS-9CAI1PiCQLA" target="_blank" rel="noopener noreferrer">Tin học</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714843936602328328?_r=1&_t=ZS-9CAHxDTzudj" target="_blank" rel="noopener noreferrer">Công nghệ (CN)</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714755323017399560?_r=1&_t=ZS-9CAI6OrbwIS" target="_blank" rel="noopener noreferrer">Công nghệ (NN)</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714755198417227014?_r=1&_t=ZS-9CAI5m8FgGu" target="_blank" rel="noopener noreferrer">Lịch sử</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714756507270647058?_r=1&_t=ZS-9CAI0GaWdg0" target="_blank" rel="noopener noreferrer">Địa lí</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714755493750639880?_r=1&_t=ZS-9CAI3Nc4c1H" target="_blank" rel="noopener noreferrer">GD Kinh tế &amp; PL</a>
+          <a class="subject-link" href="https://www.tiktok.com/@nextchoice.card/video/7714755918470286610?_r=1&_t=ZS-9CAI30qkOwB" target="_blank" rel="noopener noreferrer">Ngoại ngữ</a>
         </div>
-
-        <div class="qr-preview-box">
-          <div>
-            <h4 id="qrTitle">Môn Vật lí — Video AI giới thiệu nhanh (~40 giây)</h4>
-            <p id="qrDesc">Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa.</p>
-            <span class="qr-link-note" id="qrUrlText">Link TikTok: https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0</span>
-          </div>
-          <a id="qrLink" href="https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Xem video TikTok (~40s)</a>
-        </div>
-
-        <p class="ai-note">
-          * Ghi chú minh bạch: Các video ngắn (~40 giây) gắn mã QR trên thẻ môn học có sử dụng công cụ AI hỗ trợ giọng đọc và hình ảnh minh họa; nội dung kịch bản do nhóm học sinh biên soạn bám sát Chương trình GDPT 2018 và được giáo viên hướng dẫn kiểm duyệt.
-        </p>
       </div>
     </div>
   </section>
@@ -1388,30 +1239,6 @@
         this.dataset.fallbackApplied = 'true';
         const label = encodeURIComponent(this.alt || 'NextChoice Card');
         this.src = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Crect width='800' height='500' fill='%23eef6fc'/%3E%3Crect x='24' y='24' width='752' height='452' rx='20' fill='%23ffffff' stroke='%239ec8f0' stroke-width='2' stroke-dasharray='8 8'/%3E%3Ctext x='400' y='242' text-anchor='middle' font-family='sans-serif' font-size='22' font-weight='700' fill='%231967d2'%3E${label}%3C/text%3E%3Ctext x='400' y='278' text-anchor='middle' font-family='sans-serif' font-size='15' fill='%232c62a8'%3EĐặt tệp ảnh cùng thư mục với index.html để hiển thị%3C/text%3E%3C/svg%3E`;
-      });
-    });
-
-    const subjectButtons = document.querySelectorAll('.subject-btn');
-    const qrTitle = document.getElementById('qrTitle');
-    const qrDesc = document.getElementById('qrDesc');
-    const qrLink = document.getElementById('qrLink');
-    const qrUrlText = document.getElementById('qrUrlText');
-
-    subjectButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        subjectButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        qrTitle.textContent = `Môn ${btn.dataset.title} — Video AI giới thiệu nhanh (~40 giây)`;
-        qrDesc.textContent = btn.dataset.desc;
-
-        const tiktokUrl = btn.dataset.tiktok.replace(/\s+/g, '');
-        if (tiktokUrl) {
-          qrLink.href = tiktokUrl;
-          qrLink.target = '_blank';
-          qrLink.rel = 'noopener noreferrer';
-          qrLink.textContent = 'Xem video TikTok (~40s)';
-          qrUrlText.textContent = 'Link TikTok: ' + tiktokUrl;
-        }
       });
     });
 
