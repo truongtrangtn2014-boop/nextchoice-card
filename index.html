@@ -18,7 +18,6 @@
       --navy-soft: #294c75;
       --orange: #f57c20;
       --orange-hover: #df6910;
-      --leaf-green: #5a825a;
       --border-soft: #d7e6f3;
       --border-warm: #e6dfd1;
       --shadow-sm: 0 6px 20px rgba(20, 54, 93, 0.06);
@@ -69,7 +68,6 @@
       z-index: 2;
     }
 
-    /* HỌA TIẾT TRANG TRÍ GÓC TRÊN & VIỀN NHẸ NHÀNG */
     .corner-leaf {
       position: fixed;
       width: 210px;
@@ -90,7 +88,6 @@
       transform: scaleX(-1);
     }
 
-    /* HEADER */
     header {
       position: sticky;
       top: 0;
@@ -194,7 +191,6 @@
       transform: translateY(-2px);
     }
 
-    /* KHOANG MÀU CHỦ ĐẠO (COLOR BLOCKS) */
     .section-block {
       padding: 44px 0;
     }
@@ -217,7 +213,6 @@
       border-color: #d2e4f4;
     }
 
-    /* HERO */
     .hero {
       padding: 48px 0 36px;
     }
@@ -281,7 +276,6 @@
       object-fit: cover;
     }
 
-    /* SECTION HEADER */
     .section-head {
       text-align: center;
       max-width: 720px;
@@ -314,7 +308,6 @@
       font-size: 0.96rem;
     }
 
-    /* MAP SECTION */
     .map-showcase-img {
       border-radius: 18px;
       overflow: hidden;
@@ -356,7 +349,6 @@
       color: var(--navy-soft);
     }
 
-    /* CARDS 125 SECTION */
     .cards-grid-top {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -430,7 +422,6 @@
       color: var(--navy-soft);
     }
 
-    /* STEPS 4 */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -472,7 +463,6 @@
       color: var(--navy-soft);
     }
 
-    /* VIDEO QR DEMO */
     .qr-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -523,6 +513,15 @@
       font-size: 0.9rem;
     }
 
+    .qr-link-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      word-break: break-all;
+    }
+
     .ai-note {
       margin-top: 14px;
       font-size: 0.82rem;
@@ -530,7 +529,6 @@
       text-align: center;
     }
 
-    /* ORDER & CONTACT */
     .order-grid {
       display: grid;
       grid-template-columns: 1fr 1.08fr;
@@ -701,7 +699,6 @@
       display: none;
     }
 
-    /* FOOTER */
     footer {
       background: rgba(255, 255, 255, 0.95);
       border-top: 1px solid var(--border-soft);
@@ -745,11 +742,6 @@
       color: var(--navy);
     }
 
-    .footer-contact a {
-      color: var(--navy);
-      transition: color 0.2s ease;
-    }
-
     .footer-contact a:hover {
       color: var(--orange);
     }
@@ -765,7 +757,6 @@
       font-size: 0.85rem;
     }
 
-    /* LIGHTBOX MODAL */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -820,7 +811,6 @@
       cursor: pointer;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 960px) {
       .hero-grid,
       .order-grid {
@@ -872,7 +862,6 @@
 </head>
 <body>
 
-  <!-- HỌA TIẾT LÁ CÂY NHẸ Ở HAI GÓC TRÊN -->
   <svg class="corner-leaf top-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M-10 10C55 30 98 78 118 148" stroke="#6E9472" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M24 26C52 14 82 22 92 44C66 54 38 46 24 26Z" fill="#9EC19E" fill-opacity="0.65"/>
@@ -891,7 +880,6 @@
     <path d="M52 108C76 116 90 140 84 164C60 156 46 132 52 108Z" fill="#82AC85" fill-opacity="0.5"/>
   </svg>
 
-  <!-- THANH ĐIỀU HƯỚNG -->
   <header>
     <div class="container nav-wrap">
       <a href="#top" class="brand">
@@ -914,7 +902,6 @@
     </div>
   </header>
 
-  <!-- KHỐI 1: HERO -->
   <section id="top" class="hero">
     <div class="container">
       <div class="hero-panel">
@@ -939,7 +926,6 @@
     </div>
   </section>
 
-  <!-- KHỐI 2: BẢN ĐỒ HÀNH TRÌNH 3 TRẠM -->
   <section id="ban-do" class="section-block">
     <div class="container">
       <div class="panel-box panel-cream">
@@ -975,7 +961,6 @@
     </div>
   </section>
 
-  <!-- KHỐI 3: HỆ THỐNG 125 THẺ -->
   <section id="bo-the" class="section-block">
     <div class="container">
       <div class="panel-box panel-sky">
@@ -985,7 +970,6 @@
           <p>Bấm vào từng ảnh để phóng to xem chi tiết thiết kế thẻ. Bao gồm các thẻ trống để học sinh tự cập nhật tổ hợp và ngành học mới.</p>
         </div>
 
-        <!-- Hàng trên: 2 mặt của Thẻ Môn học -->
         <div class="cards-grid-top">
           <article class="deck-card">
             <div class="deck-header">
@@ -1010,7 +994,6 @@
           </article>
         </div>
 
-        <!-- Hàng dưới: Tổ hợp môn, Ngành nghề, Năng lực bản thân -->
         <div class="cards-grid-bottom">
           <article class="deck-card">
             <div class="deck-header">
@@ -1049,7 +1032,6 @@
     </div>
   </section>
 
-  <!-- KHỐI 4: HƯỚNG DẪN 4 BƯỚC -->
   <section id="huong-dan" class="section-block">
     <div class="container">
       <div class="panel-box panel-cream">
@@ -1085,33 +1067,33 @@
     </div>
   </section>
 
-  <!-- KHỐI 5: THƯ VIỆN 10 VIDEO MÔN HỌC (TIKTOK QR) -->
   <section id="video-qr" class="section-block">
     <div class="container">
       <div class="panel-box panel-sky">
         <div class="section-head">
-          <span class="section-pill">Trải nghiệm số tích hợp mã QR</span>
-          <h2>Xem thử 10 Video giới thiệu Môn học</h2>
-          <p>Chọn một môn học bên dưới để xem tóm tắt nội dung và mở video TikTok AI (~40 giây) gắn trên thẻ môn học.</p>
+          <span class="section-pill">Video AI từng môn trên TikTok &amp; Mã QR</span>
+          <h2>10 Video giới thiệu Môn học</h2>
+          <p>Chọn từng môn học bên dưới để xem tóm tắt nội dung và mở video TikTok AI (~40 giây) tương ứng.</p>
         </div>
 
         <div class="qr-grid" id="subjectList">
-          <button class="subject-btn active" data-title="Vật lí" data-desc="Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0">Vật lí</button>
-          <button class="subject-btn" data-title="Hóa học" data-desc="Nghiên cứu chất và sự biến đổi chất; nền tảng cho Y – Dược, Công nghệ thực phẩm, Môi trường và Vật liệu mới." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755760382561554?_r=1&_t=ZS-9CAI4AWSx0w">Hóa học</button>
-          <button class="subject-btn" data-title="Sinh học" data-desc="Khám phá thế giới sống và cơ thể người; gắn với Y khoa, Điều dưỡng, Công nghệ sinh học và Nông – Lâm nghiệp." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756108698668295?_r=1&_t=ZS-9CAI2jZAs5u">Sinh học</button>
-          <button class="subject-btn" data-title="Tin học" data-desc="Phát triển tư duy thuật toán, lập trình và dữ liệu; mở rộng cơ hội vào Công nghệ thông tin, Trí tuệ nhân tạo." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756237165890823?_r=1&_t=ZS-9CAI1PiCQLA">Tin học</button>
-          <button class="subject-btn" data-title="Công nghệ (Định hướng Công nghiệp)" data-desc="Tư duy thiết kế kỹ thuật, cơ khí, điện – điện tử và sản xuất công nghiệp hiện đại." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714843936602328328?_r=1&_t=ZS-9CAHxDTzudj">Công nghệ (CN)</button>
-          <button class="subject-btn" data-title="Công nghệ (Định hướng Nông nghiệp)" data-desc="Ứng dụng khoa học kỹ thuật vào trồng trọt, chăn nuôi, lâm – thủy sản và nông nghiệp công nghệ cao." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755323017399560?_r=1&_t=ZS-9CAI6OrbwIS">Công nghệ (NN)</button>
-          <button class="subject-btn" data-title="Lịch sử" data-desc="Hiểu tiến trình lịch sử, rèn tư duy phản biện; phù hợp Truyền thông – Báo chí, Luật, Du lịch, Sư phạm." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755198417227014?_r=1&_t=ZS-9CAI5m8FgGu">Lịch sử</button>
-          <button class="subject-btn" data-title="Địa lí" data-desc="Phân tích không gian tự nhiên và kinh tế – xã hội; gắn với Logistics, Quản trị du lịch, Quy hoạch, Kinh tế." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756507270647058?_r=1&_t=ZS-9CAI0GaWdg0">Địa lí</button>
-          <button class="subject-btn" data-title="Giáo dục Kinh tế &amp; Pháp luật" data-desc="Trang bị kiến thức tài chính, kinh doanh và pháp luật; nền tảng cho Kinh tế, Quản trị, Tài chính – Ngân hàng, Luật." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755493750639880?_r=1&_t=ZS-9CAI3Nc4c1H">GD Kinh tế &amp; PL</button>
-          <button class="subject-btn" data-title="Ngoại ngữ" data-desc="Mở rộng năng lực giao tiếp toàn cầu; hỗ trợ Ngoại thương, Ngôn ngữ, Du lịch quốc tế và học tập bậc đại học." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755918470286610?_r=1&_t=ZS-9CAI30qkOwB">Ngoại ngữ</button>
+          <button type="button" class="subject-btn active" data-title="Vật lí" data-desc="Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0">Vật lí</button>
+          <button type="button" class="subject-btn" data-title="Hóa học" data-desc="Nghiên cứu chất và sự biến đổi chất; nền tảng cho Y – Dược, Công nghệ thực phẩm, Môi trường và Vật liệu mới." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755760382561554?_r=1&_t=ZS-9CAI4AWSx0w">Hóa học</button>
+          <button type="button" class="subject-btn" data-title="Sinh học" data-desc="Khám phá thế giới sống và cơ thể người; gắn với Y khoa, Điều dưỡng, Công nghệ sinh học và Nông – Lâm nghiệp." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756108698668295?_r=1&_t=ZS-9CAI2jZAs5u">Sinh học</button>
+          <button type="button" class="subject-btn" data-title="Tin học" data-desc="Phát triển tư duy thuật toán, lập trình và dữ liệu; mở rộng cơ hội vào Công nghệ thông tin, Trí tuệ nhân tạo." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756237165890823?_r=1&_t=ZS-9CAI1PiCQLA">Tin học</button>
+          <button type="button" class="subject-btn" data-title="Công nghệ định hướng công nghiệp" data-desc="Tư duy thiết kế kỹ thuật, cơ khí, điện – điện tử và sản xuất công nghiệp hiện đại." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714843936602328328?_r=1&_t=ZS-9CAHxDTzudj">Công nghệ (CN)</button>
+          <button type="button" class="subject-btn" data-title="Công nghệ định hướng nông nghiệp" data-desc="Ứng dụng khoa học kỹ thuật vào trồng trọt, chăn nuôi, lâm – thủy sản và nông nghiệp công nghệ cao." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755323017399560?_r=1&_t=ZS-9CAI6OrbwIS">Công nghệ (NN)</button>
+          <button type="button" class="subject-btn" data-title="Lịch sử" data-desc="Hiểu tiến trình lịch sử, rèn tư duy phản biện; phù hợp Truyền thông – Báo chí, Luật, Du lịch, Sư phạm." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755198417227014?_r=1&_t=ZS-9CAI5m8FgGu">Lịch sử</button>
+          <button type="button" class="subject-btn" data-title="Địa lí" data-desc="Phân tích không gian tự nhiên và kinh tế – xã hội; gắn với Logistics, Quản trị du lịch, Quy hoạch, Kinh tế." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714756507270647058?_r=1&_t=ZS-9CAI0GaWdg0">Địa lí</button>
+          <button type="button" class="subject-btn" data-title="Giáo dục kinh tế và pháp luật" data-desc="Trang bị kiến thức tài chính, kinh doanh và pháp luật; nền tảng cho Kinh tế, Quản trị, Tài chính – Ngân hàng, Luật." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755493750639880?_r=1&_t=ZS-9CAI3Nc4c1H">GD Kinh tế &amp; PL</button>
+          <button type="button" class="subject-btn" data-title="Ngoại ngữ" data-desc="Mở rộng năng lực giao tiếp toàn cầu; hỗ trợ Ngoại thương, Ngôn ngữ, Du lịch quốc tế và học tập bậc đại học." data-tiktok="https://www.tiktok.com/@nextchoice.card/video/7714755918470286610?_r=1&_t=ZS-9CAI30qkOwB">Ngoại ngữ</button>
         </div>
 
         <div class="qr-preview-box">
           <div>
-            <h4 id="qrTitle">Môn Vật lí — Video giới thiệu nhanh (~40 giây)</h4>
+            <h4 id="qrTitle">Môn Vật lí — Video AI giới thiệu nhanh (~40 giây)</h4>
             <p id="qrDesc">Khám phá quy luật tự nhiên, cơ – nhiệt – điện – quang và ứng dụng trong kỹ thuật, công nghệ, tự động hóa.</p>
+            <span class="qr-link-note" id="qrUrlText">Link TikTok: https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0</span>
           </div>
           <a id="qrLink" href="https://www.tiktok.com/@nextchoice.card/video/7714756367671676168?_r=1&_t=ZS-9CAHzinzrr0" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Xem video TikTok (~40s)</a>
         </div>
@@ -1123,7 +1105,6 @@
     </div>
   </section>
 
-  <!-- KHỐI 6: ĐĂNG KÝ TRẢI NGHIỆM & ĐẶT MUA -->
   <section id="dat-mua" class="section-block">
     <div class="container">
       <div class="panel-box panel-cream">
@@ -1220,7 +1201,6 @@
     </div>
   </section>
 
-  <!-- CHÂN TRANG -->
   <footer>
     <div class="container footer-wrap">
       <div class="footer-brand">
@@ -1240,7 +1220,6 @@
     </div>
   </footer>
 
-  <!-- CỬA SỔ PHÓNG TO ẢNH -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-inner">
       <button class="lightbox-close" type="button" onclick="closeLightbox(event, true)">&times;</button>
@@ -1250,7 +1229,6 @@
   </div>
 
   <script>
-    // 1. Tự động hiển thị khung minh họa gọn nếu ảnh cục bộ chưa đặt đúng tên
     document.querySelectorAll('img').forEach((img) => {
       img.addEventListener('error', function () {
         if (this.dataset.fallbackApplied) return;
@@ -1260,34 +1238,30 @@
       });
     });
 
-    // 2. Chuyển đổi thông tin và link video TikTok của 10 môn học QR
     const subjectButtons = document.querySelectorAll('.subject-btn');
     const qrTitle = document.getElementById('qrTitle');
     const qrDesc = document.getElementById('qrDesc');
     const qrLink = document.getElementById('qrLink');
+    const qrUrlText = document.getElementById('qrUrlText');
 
     subjectButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         subjectButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        qrTitle.textContent = `Môn ${btn.dataset.title} — Video giới thiệu nhanh (~40 giây)`;
+        qrTitle.textContent = `Môn ${btn.dataset.title} — Video AI giới thiệu nhanh (~40 giây)`;
         qrDesc.textContent = btn.dataset.desc;
 
-        const tiktokUrl = btn.dataset.tiktok;
-        if (tiktokUrl && tiktokUrl.trim() !== '') {
+        const tiktokUrl = btn.dataset.tiktok.replace(/\s+/g, '');
+        if (tiktokUrl) {
           qrLink.href = tiktokUrl;
           qrLink.target = '_blank';
           qrLink.rel = 'noopener noreferrer';
           qrLink.textContent = 'Xem video TikTok (~40s)';
-        } else {
-          qrLink.href = '#dat-mua';
-          qrLink.removeAttribute('target');
-          qrLink.textContent = 'Đang cập nhật link TikTok';
+          qrUrlText.textContent = 'Link TikTok: ' + tiktokUrl;
         }
       });
     });
 
-    // 3. Tự động tính tạm tính theo số lượng (Đơn giá niêm yết: 249.000đ)
     const UNIT_PRICE = 249000;
     const quantityInput = document.getElementById('quantity');
     const estimateTotal = document.getElementById('estimateTotal');
@@ -1307,7 +1281,6 @@
 
     quantityInput.addEventListener('input', updateEstimate);
 
-    // 4. Phóng to ảnh khi bấm vào
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
@@ -1324,7 +1297,6 @@
       }
     }
 
-    // 5. Xử lý gửi form
     const orderForm = document.getElementById('orderForm');
     const formStatus = document.getElementById('formStatus');
 
