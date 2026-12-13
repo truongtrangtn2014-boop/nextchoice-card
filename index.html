@@ -381,16 +381,9 @@
     }
 
     /* CARDS 129 SECTION */
-    .cards-grid-top {
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .cards-grid-bottom {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
@@ -853,10 +846,6 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .cards-grid-bottom {
-        grid-template-columns: 1fr;
-      }
-
       .qr-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -877,7 +866,7 @@
         padding: 26px 18px;
       }
 
-      .cards-grid-top,
+      .cards-grid,
       .stations-grid,
       .form-row {
         grid-template-columns: 1fr;
@@ -995,31 +984,18 @@
           <p>Bấm vào từng ảnh để phóng to xem chi tiết thiết kế thẻ. Bao gồm các thẻ trống để học sinh tự cập nhật tổ hợp và ngành học mới.</p>
         </div>
 
-        <div class="cards-grid-top">
+        <div class="cards-grid">
           <article class="deck-card">
             <div class="deck-header">
-              <h3>10 Thẻ Môn học (Mặt nội dung)</h3>
-              <span class="badge">10 thẻ</span>
+              <h3>10 Thẻ Môn học lựa chọn</h3>
+              <span class="badge">10 thẻ + Mã QR</span>
             </div>
-            <div class="deck-img-wrap" onclick="openLightbox('themonhocnoidung.jpg', '10 Thẻ Môn học lựa chọn – Mặt nội dung')">
-              <img src="themonhocnoidung.jpg" alt="10 Thẻ Môn học mặt nội dung" />
+            <div class="deck-img-wrap" onclick="openLightbox('themonhocnoidung.jpg', '10 Thẻ Môn học lựa chọn – Mặt trước mã QR & mặt nội dung')">
+              <img src="themonhocnoidung.jpg" alt="10 Thẻ Môn học lựa chọn" />
             </div>
-            <p>Tóm tắt bản sắc từng môn học lựa chọn (Vật lí, Hóa học, Sinh học, Tin học, Công nghệ định hướng công nghiệp, Công nghệ định hướng nông nghiệp, Lịch sử, Địa lí, GDKT&amp;PL, Ngoại ngữ) và nhóm lĩnh vực liên quan.</p>
+            <p>Gồm 10 thẻ môn học lựa chọn (Vật lí, Hóa học, Sinh học, Tin học, Công nghệ định hướng công nghiệp, Công nghệ định hướng nông nghiệp, Lịch sử, Địa lí, GDKT&amp;PL, Ngoại ngữ) với mặt trước gắn mã QR video giới thiệu và mặt sau tóm tắt bản sắc môn học cùng nhóm lĩnh vực liên quan.</p>
           </article>
 
-          <article class="deck-card">
-            <div class="deck-header">
-              <h3>10 Thẻ Môn học (Mặt trước có mã QR)</h3>
-              <span class="badge">Tích hợp video</span>
-            </div>
-            <div class="deck-img-wrap" onclick="openLightbox('themonhocqr.jpg', '10 Thẻ Môn học – Mặt trước tích hợp mã QR video')">
-              <img src="themonhocqr.jpg" alt="10 Thẻ Môn học mặt trước có mã QR" />
-            </div>
-            <p>Mỗi thẻ tích hợp mã QR dẫn tới video giúp học sinh nhanh chóng nắm bắt đặc trưng môn học và gợi ý ngành nghề gắn với môn đó.</p>
-          </article>
-        </div>
-
-        <div class="cards-grid-bottom">
           <article class="deck-card">
             <div class="deck-header">
               <h3>43 Thẻ Tổ hợp môn</h3>
